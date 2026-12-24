@@ -1,0 +1,407 @@
+<!doctype html>
+<!--
+  R.I.S.E. — Rebuild & Army Size Estimator
+  Made By Project Sheet/Fr3aks, KS ID Number: 58403730
+  File: public/index.html   Version: v.1.0.0 "Phoenix"
+  This is the page players see. All the math happens here.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R.I.S.E. · Rebuild &amp; Army Size Estimator</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #121212; color: #e6e6e6; font: 14px/1.45 Inter, system-ui, sans-serif; }
+  header { padding: 24px 16px 18px; text-align: center; background: linear-gradient(135deg,#2b1b3d,#1c2a38 55%,#0d3b37); border-bottom: 2px solid #bb86fc; }
+  header img { display: block; width: 106px; height: auto; margin: 0 auto; }
+  h1 { margin: 10px 0 2px; font-size: 26px; letter-spacing: 1px; }
+  h2 { margin: 0; font-size: 18px; }
+  main { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; padding: 14px; max-width: 1080px; margin: 0 auto; }
+  section { flex: 1 1 440px; min-width: 0; background: #1e1e1e; border: 1px solid #333; border-radius: 12px; overflow: hidden; }
+  .body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .hero { padding: 18px 16px; background: linear-gradient(135deg,#2b1b3d,#0d3b37); }
+  .hero .label { color: #03dac6; font-weight: 700; }
+  .hero .big { font-size: 42px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+  .muted { color: #aaa; }
+  .small { color: #999; font-size: 12px; }
+  label { display: flex; flex-direction: column; gap: 4px; color: #aaa; min-width: 0; }
+  input { width: 100%; min-width: 0; height: 44px; padding: 0 10px; background: #121212; border: 1px solid #444; border-radius: 8px; color: #fff; font: inherit; font-size: 16px; }
+  button { min-height: 44px; padding: 0 10px; border-radius: 8px; border: 1px solid #444; background: #262626; color: #e6e6e6; font: inherit; font-weight: 700; cursor: pointer; }
+  button[aria-pressed="true"] { border-color: #03dac6; color: #03dac6; }
+  button.primary { background: #03dac6; border-color: #03dac6; color: #06201d; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .g2 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .g3 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; align-items: end; }
+  .g4 { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+  .row { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+  .troop { padding: 12px 0; border-bottom: 1px solid #333; display: flex; flex-direction: column; gap: 8px; }
+  .troop:first-child { padding-top: 0; }
+  .bar { height: 8px; background: #333; border-radius: 4px; overflow: hidden; }
+  .bar div { height: 100%; width: 0; background: #03dac6; }
+  .status { text-align: right; font-weight: 700; color: #03dac6; }
+  .status.short { color: #ffb74d; }
+  .ratio { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; background: #232323; padding: 0 12px; }
+  .saved { display: flex; gap: 8px; }
+  .saved .ratio { flex: 1; }
+  .frak { display: flex; flex-direction: column; align-items: center; padding: 10px; border: 1px solid #03dac6; border-radius: 8px; background: #122e2e; text-decoration: none; text-align: center; }
+  .frak b { color: #03dac6; } .frak span { color: #ccc; font-size: 13px; }
+  .split { text-align: center; }
+  .split div { background: #121212; border: 1px solid #333; border-radius: 8px; padding: 10px 4px; }
+  .split b { display: block; font-size: 18px; color: #bb86fc; overflow-wrap: anywhere; }
+  .split span { color: #aaa; font-size: 12px; }
+  #msg { min-height: 20px; font-weight: 600; color: #03dac6; }
+  #msg.bad { color: #ffb74d; }
+  footer { margin: 6px 14px 0; padding: 16px 0 24px; border-top: 1px solid #333; text-align: center; color: #999; font-size: 12px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.png" alt="Sheet/Fr3aks">
+  <h1>R.I.S.E.</h1>
+  <div class="muted">Rebuild &amp; Army Size Estimator</div>
+</header>
+
+<main>
+
+  <section><div class="body">
+    <h2>Your profile</h2>
+    <label>KS ID number<input id="ksid" inputmode="numeric" maxlength="20" placeholder="Your ID"></label>
+    <div class="g2">
+      <button id="load">Load</button>
+      <button id="save" class="primary">Save</button>
+    </div>
+    <div id="msg" role="status"></div>
+  </div></section>
+
+  <section><div class="body">
+    <h2>Your marches</h2>
+    <label>Max march size<input id="size" inputmode="numeric" placeholder="e.g. 181,610"></label>
+    <div class="muted">Number of marches</div>
+    <div class="g4" id="counts"></div>
+  </div></section>
+
+  <section>
+    <div class="g2" style="padding:8px">
+      <button id="lean">Lean army</button>
+      <button id="even">Even 33:33:33</button>
+    </div>
+    <div class="hero"><div class="label">Total troops needed</div><div class="big" id="total">0</div></div>
+    <div class="body" id="troops"></div>
+  </section>
+
+  <section>
+    <div class="hero">
+      <div class="label">Days until rebuilt</div>
+      <div class="big" id="days">—</div>
+      <div id="daysNote"></div>
+    </div>
+    <div class="body">
+      <div id="camps"></div>
+      <label>Batches you start per day, per camp<input id="perDay" inputmode="numeric"></label>
+      <div class="small">Use the batch size and time shown on your training screen. Temporary appointments and buffs are not added to this total.</div>
+    </div>
+  </section>
+
+  <section><div class="body">
+    <h2>One march by ratio</h2>
+    <div class="muted">Infantry : Cavalry : Archers</div>
+    <div class="g2">
+      <button id="tabBear">Bear Hunt</button>
+      <button id="tabOther">Other events</button>
+    </div>
+    <div id="presets" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div id="saved" style="display:flex;flex-direction:column;gap:8px"></div>
+    <b>Custom ratio</b>
+    <div class="g3">
+      <label>Infantry %<input id="cInf" inputmode="numeric"></label>
+      <label>Cavalry %<input id="cCav" inputmode="numeric"></label>
+      <label>Archers %<input id="cArc" inputmode="numeric"></label>
+    </div>
+    <div class="g2">
+      <button id="useCustom">Show march</button>
+      <button id="addCustom">Keep this ratio</button>
+    </div>
+    <div id="customMsg" class="small">The three numbers must add to 100. You can keep up to 5 ratios. Press Save to store them.</div>
+    <a class="frak" id="frak" href="https://frakinator.streamlit.app/" target="_blank" rel="noopener">
+      <b>🔬 Find your optimal ratio (Frakinator)</b><span>Made by [685] Frak</span>
+    </a>
+    <div class="muted">One march with <b id="active"></b></div>
+    <div class="g3 split" id="split"></div>
+  </div></section>
+
+</main>
+
+<footer>Made By <strong>Project Sheet/Fr3aks</strong>, KS ID Number: <strong>58403730</strong> | Cloudflare<br>v.1.0.0 "Phoenix"</footer>
+
+<script>
+"use strict";
+
+/* ===== Settings you can change ===== */
+// Ratios are [Infantry, Cavalry, Archers]. Each line must add to 100.
+const BEAR = [[1,10,89],[5,5,90],[1,9,90],[0,16,84]];
+const OTHER = [
+  [[60,40,0],"Attack / defense"],
+  [[60,20,20],"Garrison"],
+  [[60,30,10],"Offense"],
+  [[50,20,30],"Offense"],
+  [[48,4,48],"Special"]
+];
+const MAX_SAVED = 5;            // custom ratios per player
+
+const NAMES = ["Infantry","Cavalry","Archers"];
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n.toLocaleString("en-US");
+const whole = (v) => Math.min(999999999, Number(String(v).replace(/\D/g, "")) || 0);
+
+const freshState = () => ({
+  size: 0, marches: 6, mode: "lean",
+  have: [0,0,0],
+  camps: [0,1,2].map(() => ({ batch: "", hours: "", mins: "", speed: "" })),
+  perDay: "3",
+  tab: "bear",
+  active: [1,10,89],
+  custom: []                    // { tab, r:[inf,cav,arc] }
+});
+let state = freshState();
+let loadedId = "";              // which ID this screen's numbers came from
+
+/* ===== Math ===== */
+// How many of each troop type are needed to fill every march.
+function needs() {
+  const all = BEAR.concat(OTHER.map((o) => o[0]), state.custom.map((c) => c.r));
+  let need = [0,1,2].map((i) => Math.round(state.size * Math.max(...all.map((r) => r[i])) / 100) * state.marches);
+  if (state.mode === "even") { const m = Math.max(...need); need = [m,m,m]; }
+  return need;
+}
+
+// Days for one camp. Returns null when boxes are still empty.
+function campDays(short, camp) {
+  if (short <= 0) return 0;
+  const batch = whole(camp.batch);
+  const minutes = whole(camp.hours) * 60 + whole(camp.mins);
+  if (!batch || !minutes) return null;
+  const perDay = Math.min(whole(state.perDay), 1440 / minutes);
+  if (!perDay) return null;
+  const speedMinutes = (parseFloat(camp.speed) || 0) * 1440;
+  const covered = Math.floor(Math.max(0, speedMinutes) / minutes);
+  const left = Math.max(0, Math.ceil(short / batch) - covered);
+  return Math.ceil(left / perDay);
+}
+
+/* ===== Screen: build the boxes once ===== */
+$("troops").innerHTML = NAMES.map((n, i) => `
+  <div class="troop">
+    <div class="row"><span>${n}</span><span id="need${i}">0</span></div>
+    <div class="bar"><div id="bar${i}"></div></div>
+    <label>You have<input id="have${i}" inputmode="numeric" placeholder="0"></label>
+    <div class="status" id="status${i}"></div>
+  </div>`).join("");
+
+$("camps").innerHTML = NAMES.map((n, i) => `
+  <div class="troop">
+    <div class="row"><span>${n}</span><span id="camp${i}"></span></div>
+    <label>Batch size<input id="batch${i}" inputmode="numeric"></label>
+    <div class="g3">
+      <label>Hours<input id="hours${i}" inputmode="numeric"></label>
+      <label>Minutes<input id="mins${i}" inputmode="numeric"></label>
+      <label>Speedups (days)<input id="speed${i}" inputmode="decimal"></label>
+    </div>
+  </div>`).join("");
+
+[3,4,5,6].forEach((c) => {
+  const b = document.createElement("button");
+  b.textContent = c; b.dataset.count = c;
+  b.setAttribute("aria-label", c + " marches");
+  b.onclick = () => { state.marches = c; render(); };
+  $("counts").appendChild(b);
+});
+
+/* ===== Screen: refresh the answers ===== */
+function render() {
+  document.querySelectorAll("[data-count]").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.count) === state.marches));
+  $("lean").setAttribute("aria-pressed", state.mode === "lean");
+  $("even").setAttribute("aria-pressed", state.mode === "even");
+
+  const need = needs();
+  $("total").textContent = fmt(need[0] + need[1] + need[2]);
+
+  let worst = 0, worstName = "", missing = false;
+  NAMES.forEach((n, i) => {
+    const have = state.have[i], diff = have - need[i];
+    $("need" + i).textContent = fmt(need[i]);
+    $("bar" + i).style.width = need[i] ? Math.min(100, have / need[i] * 100) + "%" : "0";
+    const st = $("status" + i);
+    st.classList.toggle("short", diff < 0);
+    st.textContent = !state.size ? "" : diff < 0 ? "Train " + fmt(-diff) : "Covered, " + fmt(diff) + " spare";
+
+    const d = campDays(-diff, state.camps[i]);
+    $("camp" + i).textContent = !state.size ? "" : d === null ? "Fill in boxes" : diff >= 0 ? "Covered" : d + " days";
+    if (d === null) missing = true;
+    else if (d > worst) { worst = d; worstName = n; }
+  });
+
+  const unknown = !state.size || missing;
+  $("days").textContent = unknown ? "—" : fmt(worst);
+  $("daysNote").textContent = !state.size ? "Enter your max march size first"
+    : missing ? "Fill in every camp that needs troops"
+    : worstName ? "Longest wait: " + worstName
+    : need.every((v, i) => state.have[i] >= v) ? "You are fully rebuilt" : "Your speedups cover it";
+
+  renderRatios();
+}
+
+function ratioButton(r, note) {
+  const b = document.createElement("button");
+  b.className = "ratio";
+  const left = document.createElement("span"), right = document.createElement("span");
+  left.textContent = r.join(":"); right.textContent = note; right.className = "muted";
+  b.append(left, right);
+  b.setAttribute("aria-pressed", r.join() === state.active.join());
+  b.onclick = () => { state.active = r.slice(); render(); };
+  return b;
+}
+
+function renderRatios() {
+  const bear = state.tab === "bear";
+  $("tabBear").setAttribute("aria-pressed", bear);
+  $("tabOther").setAttribute("aria-pressed", !bear);
+  $("frak").hidden = !bear;     // Frakinator is a Bear Hunt tool only
+
+  const presets = bear ? BEAR.map((r) => [r, "Bear Hunt"]) : OTHER;
+  $("presets").replaceChildren(...presets.map((p) => ratioButton(p[0], p[1])));
+
+  const mine = state.custom.filter((c) => c.tab === state.tab);
+  $("saved").replaceChildren(...mine.map((c) => {
+    const wrap = document.createElement("div");
+    wrap.className = "saved";
+    const del = document.createElement("button");
+    del.textContent = "✕";
+    del.setAttribute("aria-label", "Remove ratio " + c.r.join(":"));
+    del.onclick = () => { state.custom.splice(state.custom.indexOf(c), 1); render(); };
+    wrap.append(ratioButton(c.r, "Mine"), del);
+    return wrap;
+  }));
+
+  const r = state.active;
+  const inf = Math.round(state.size * r[0] / 100), cav = Math.round(state.size * r[1] / 100);
+  const parts = [inf, cav, Math.max(0, state.size - inf - cav)];
+  $("active").textContent = r.join(":");
+  $("split").innerHTML = parts.map((v, i) => `<div><b>${fmt(v)}</b><span>${NAMES[i]}</span></div>`).join("");
+}
+
+/* ===== Typing ===== */
+function commas(el, n) { el.value = n ? fmt(n) : ""; }
+
+// Put everything in `state` back into the boxes (used after Load).
+function fillBoxes() {
+  commas($("size"), state.size);
+  state.have.forEach((v, i) => commas($("have" + i), v));
+  state.camps.forEach((c, i) => ["batch","hours","mins","speed"].forEach((k) => { $(k + i).value = c[k]; }));
+  $("perDay").value = state.perDay;
+}
+
+$("size").oninput = (e) => { state.size = whole(e.target.value); render(); };
+$("size").onchange = (e) => commas(e.target, state.size);
+$("perDay").oninput = (e) => { state.perDay = e.target.value; render(); };
+NAMES.forEach((n, i) => {
+  $("have" + i).oninput = (e) => { state.have[i] = whole(e.target.value); render(); };
+  $("have" + i).onchange = (e) => commas(e.target, state.have[i]);
+  ["batch","hours","mins","speed"].forEach((k) => {
+    $(k + i).oninput = (e) => { state.camps[i][k] = e.target.value; render(); };
+  });
+});
+$("lean").onclick = () => { state.mode = "lean"; render(); };
+$("even").onclick = () => { state.mode = "even"; render(); };
+
+function openTab(tab) {
+  state.tab = tab;
+  state.active = (tab === "bear" ? BEAR[0] : OTHER[0][0]).slice();
+  render();
+}
+$("tabBear").onclick = () => openTab("bear");
+$("tabOther").onclick = () => openTab("other");
+
+/* ===== Custom ratios ===== */
+function readCustom() {
+  const boxes = ["cInf","cCav","cArc"].map((id) => $(id).value.trim());
+  const r = boxes.map(Number);
+  const ok = boxes.some((v) => v !== "") && r.every((v) => Number.isInteger(v) && v >= 0) && r[0] + r[1] + r[2] === 100;
+  $("customMsg").textContent = ok ? "Press Save to store your ratios."
+    : "Those add to " + (r[0] + r[1] + r[2] || 0) + ". Use whole numbers that add to 100.";
+  return ok ? r : null;
+}
+$("useCustom").onclick = () => { const r = readCustom(); if (r) { state.active = r; render(); } };
+$("addCustom").onclick = () => {
+  const r = readCustom();
+  if (!r) return;
+  if (!state.custom.some((c) => c.tab === state.tab && c.r.join() === r.join())) {
+    state.custom.push({ tab: state.tab, r });
+    if (state.custom.length > MAX_SAVED) state.custom.shift();   // oldest goes first
+  }
+  state.active = r;
+  render();
+};
+
+/* ===== Save and Load ===== */
+function say(text, bad) { $("msg").textContent = text; $("msg").classList.toggle("bad", !!bad); }
+
+function currentId() {
+  const id = $("ksid").value.trim();
+  if (/^\d{1,20}$/.test(id)) return id;
+  say("Enter your KS ID (numbers only).", true);
+  return "";
+}
+
+async function api(id, options) {
+  const res = await fetch("/api/profile/" + id, options);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "The server did not answer. Try again.");
+  return data;
+}
+
+async function busy(work) {
+  $("load").disabled = $("save").disabled = true;
+  try { await work(); }
+  catch (err) { say(err.message || "Something went wrong. Try again.", true); }
+  $("load").disabled = $("save").disabled = false;
+}
+
+$("load").onclick = () => {
+  const id = currentId();
+  if (!id) return;
+  busy(async () => {
+    say("Loading…");
+    const data = await api(id);
+    if (!data.profile) { say("No save for that ID yet. Press Save to create one."); return; }
+    state = Object.assign(freshState(), data.profile);
+    loadedId = id;
+    fillBoxes();
+    render();
+    say("Loaded. Last saved " + new Date(data.updated).toLocaleString() + ".");
+  });
+};
+
+$("save").onclick = () => {
+  const id = currentId();
+  if (!id) return;
+  busy(async () => {
+    say("Saving…");
+    // Ask before replacing a save this screen has not loaded.
+    if (loadedId !== id && (await api(id)).profile &&
+        !confirm("KS ID " + id + " already has a save. Replace it?")) { say("Not saved."); return; }
+    await api(id, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state) });
+    loadedId = id;
+    say("Saved.");
+  });
+};
+
+fillBoxes();
+render();
+</script>
+</body>
+</html>
