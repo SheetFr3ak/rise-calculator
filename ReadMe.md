@@ -35,7 +35,7 @@ rise-calculator/
 
 ## Part 3: Database (do this before the first push)
 
-1. In the Cloudflare dashboard open **Storage & Databases → D1 SQL Database**.
+1. In the Cloudflare dashboard open **Storage & Databases → D1 SQLite Database**.
 2. Press **Create Database**, name it `rise-db`, and create it.
 3. Copy the **Database ID**.
 4. In VS Code open `wrangler.jsonc` and replace `PASTE-YOUR-DATABASE-ID-HERE` with it. Keep the quotes. Save.
