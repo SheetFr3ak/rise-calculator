@@ -8,11 +8,19 @@
     third digit  = tiny change (wording, colour, one line)
 
   Build names: every new version gets its own name, fire and flight themed.
-    Used: Phoenix (v.1.0.0), Ember (v.2.0.0), Kindle (v.2.1.0), Blaze (v.3.0.0), Wildfire (v.3.1.0), Firebird (v.3.2.0), Soar (v.3.3.0), Flare (v.3.4.0), Talon (v.3.5.0), Inferno (v.3.5.1), Ignite (v.3.5.2)
-    Next in line: Glide
+    Used: Phoenix (v.1.0.0), Ember (v.2.0.0), Kindle (v.2.1.0), Blaze (v.3.0.0), Wildfire (v.3.1.0), Firebird (v.3.2.0), Soar (v.3.3.0), Flare (v.3.4.0), Talon (v.3.5.0), Inferno (v.3.5.1), Ignite (v.3.5.2), Glide (v.3.6.0)
+    Next in line: Ascend, Aurora
 -->
 
 # Change Log
+
+## v.3.6.0 "Glide" — New phone and computer layouts (2026-12-24)
+- Phone: three numbered steps with Next buttons, a tick on finished steps, and Extras for ratios
+- Computer: settings on top, three big numbers, one troop table and a rebuild timeline
+- Ratios now start closed and show every preset in one table; your own ratio updates as you type
+- "From my screen" and "Calculate it" are now "Type the time" and "Work it out for me", with a ? help button
+- The app names what is still needed before it can show your days
+- T11 and higher tiers can be picked directly in the training list
 
 ## v.3.5.2 "Ignite" — One batch size (2026-12-24)
 - One batch size for all three camps; the per-camp batch size option is removed

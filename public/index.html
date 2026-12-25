@@ -2,7 +2,7 @@
 <!--
   R.I.S.E. — Rebuild & Army Size Estimator
   Made By Project Sheet/Fr3aks, KS ID Number: 58403730
-  File: public/index.html   Version: v.3.5.2 "Ignite"
+  File: public/index.html   Version: v.3.6.0 "Glide"
   This is the page players see. All the math happens here.
 -->
 <html lang="en">
@@ -72,37 +72,89 @@
   .lv button { padding: 0; }
   .lv button:disabled { cursor: default; opacity: .3; }
   .add { background: transparent; border-style: dashed; color: #bb86fc; }
-  .tabs, .phoneSave { display: none; }
+  .tabs { display: flex; gap: 4px; position: sticky; top: 0; z-index: 5; background: #121212; padding: 8px 14px; border-bottom: 1px solid #333; max-width: 640px; margin: 0 auto; }
+  .tab { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.3; background: transparent; }
+  .tab b { font-size: 13px; }
+  .tab span { font-size: 11px; font-weight: 600; color: #aaa; white-space: nowrap; }
+  .tab.done b { color: #03dac6; }
+  .tab[aria-pressed="true"] { background: rgba(187,134,252,.16); border-color: #bb86fc; color: #fff; }
+  .phone { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 14px; padding: 14px; max-width: 640px; margin: 0 auto; }
+  .phone section { flex: none; }
+  .step { margin: 0; color: #bb86fc; font-size: 15px; }
+  .next { width: 100%; min-height: 52px; }
+  .why { text-align: center; color: #ffb74d; font-size: 13px; font-weight: 600; }
+  details.card { background: #1e1e1e; border: 1px solid #333; border-radius: 12px; }
+  details.card > summary { padding: 6px 16px; font-size: 16px; color: #e6e6e6; justify-content: space-between; }
+  details.card > summary::after { content: "▸"; }
+  details.card[open] > summary::after { content: "▾"; }
+  details.card > .body { padding-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 2px; text-align: right; border-bottom: 1px solid #333; }
+  th { color: #aaa; font-size: 12px; }
+  th:first-child, td:first-child { text-align: left; }
+  td:first-child { color: #03dac6; font-weight: 700; }
+  td small { display: block; color: #999; font-weight: 400; }
+  td button { min-height: 32px; padding: 0 8px; margin-left: 6px; }
+  .ask { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #helpBtn { min-width: 44px; border-color: #bb86fc; color: #bb86fc; border-radius: 22px; }
+  .tip { background: #2a2233; border: 1px solid #bb86fc; border-radius: 8px; padding: 10px; font-size: 13px; }
+  .trainPic { display: inline-block; background: #35c4cf; color: #fff; font-weight: 800; border-radius: 8px; padding: 4px 16px; text-align: center; margin-right: 8px; }
+  .have { display: flex; flex-direction: column; gap: 6px; }
+  .camp { display: flex; flex-direction: column; gap: 8px; }
+  .desk { display: none; }
+  body[data-view="setup"] .phone [data-panel]:not([data-panel="setup"]),
+  body[data-view="troops"] .phone [data-panel]:not([data-panel="troops"]),
+  body[data-view="days"] .phone [data-panel]:not([data-panel="days"]),
+  body[data-view="extras"] .phone [data-panel]:not([data-panel="extras"]) { display: none; }
 
-  /* Desktop: two columns of stacked cards, with level bottoms */
-  @media (min-width: 760px) {
-    main { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; }
-    .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-    .col section { flex: none; }
-    .col section:last-child { flex: 1; }
-  }
-
-  /* Phones: one section at a time, picked with the tabs */
-  @media (max-width: 759px) {
+  /* Phones: header side by side, Save lives at the end of step 3 */
+  @media (max-width: 959px) {
     header { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 14px; padding: 10px 12px; }
     header img { width: 62px; grid-row: span 2; }
     h1 { margin: 0; font-size: 22px; align-self: end; }
     header .muted { font-size: 12px; align-self: start; }
-    .tabs { display: flex; gap: 4px; position: sticky; top: 0; z-index: 5; background: #121212; padding: 8px 14px; border-bottom: 1px solid #333; }
-    .tab { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.3; background: transparent; }
-    .tab b { font-size: 13px; }
-    .tab span { font-size: 11px; font-weight: 600; color: #aaa; white-space: nowrap; }
-    .tab[aria-pressed="true"] { background: rgba(187,134,252,.16); border-color: #bb86fc; color: #fff; }
-    main { flex-direction: column; align-items: stretch; }
-    .col { display: contents; }
-    section { flex: none; }
-    body[data-view="setup"] section:not([data-panel="setup"]),
-    body[data-view="troops"] section:not([data-panel="troops"]),
-    body[data-view="days"] section:not([data-panel="days"]),
-    body[data-view="ratios"] section:not([data-panel="ratios"]) { display: none; }
-    body:not([data-view="setup"]) .phoneSave { display: flex; flex-direction: column; gap: 8px; }
-    .phoneSave div { min-height: 20px; text-align: center; font-weight: 600; color: #03dac6; }
-    .phoneSave div.bad { color: #ffb74d; }
+    #headSlot, #save { display: none; }
+  }
+
+  /* Desktop: settings, big numbers, one table, timeline, extras */
+  @media (min-width: 960px) {
+    header { display: flex; align-items: center; gap: 14px; padding: 10px max(16px, calc(50% - 570px)); text-align: left; }
+    header img { width: 64px; margin: 0; }
+    header h1 { margin: 0; font-size: 22px; }
+    header .muted { font-size: 12px; }
+    #headSlot { margin-left: auto; display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    #headSlot label { width: 240px; font-size: 12px; }
+    #headSlot button { min-width: 80px; }
+    #headSlot #msg { width: 100%; text-align: right; }
+    .tabs, .phone { display: none; }
+    .desk { display: flex; flex-direction: column; gap: 14px; max-width: 1172px; margin: 0 auto; padding: 14px 16px; }
+    .strip { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 10px; align-items: end; }
+    .strip > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    #dSize { grid-column: span 3; } #dCounts { grid-column: span 3; } #dLead { grid-column: span 3; } #dLeadSize { grid-column: span 3; }
+    #dMax { grid-column: span 3; } #dStyle { grid-column: span 3; } #dBatch, #dPer, #dSpeed { grid-column: span 2; }
+    .strip .g3 label { font-size: 11px; }
+    #dStyle button { font-size: 13px; }
+    #dStyle #styleBox { padding: 0 !important; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .box { background: #1e1e1e; border: 1px solid #333; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .box .t { color: #03dac6; font-weight: 700; }
+    .box .num { font-size: 40px; font-weight: 800; line-height: 1.15; }
+    .timeBar { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    #dTiming { width: 420px; }
+    .trow { display: grid; grid-template-columns: 82px minmax(0,1fr) 92px 92px 196px 84px; gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid #333; }
+    .trow > :nth-child(3), .trow > :nth-child(4), .trow > :nth-child(6) { text-align: right; }
+    .trow > :not(:nth-child(2)):not(:nth-child(5)) { padding-top: 28px; font-weight: 700; }
+    .trow.th { color: #bb86fc; font-size: 12px; text-transform: uppercase; padding: 0 0 8px; }
+    .trow.th > * { padding: 0 !important; }
+    .trow.total { font-size: 16px; border-bottom: 0; }
+    .trow.total > * { padding-top: 0 !important; }
+    .trow:not(.th):not(.total) > :nth-child(4) { color: #ffb74d; }
+    .trow > :nth-child(6) { color: #03dac6; white-space: nowrap; }
+    .tl { display: grid; grid-template-columns: 90px minmax(0,1fr) 110px; gap: 10px; align-items: center; }
+    .line { height: 16px; border-radius: 8px; background: #2a2a2a; overflow: hidden; }
+    .line i { display: block; height: 100%; width: 0; }
+    .extras { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; align-items: start; }
+    #promoPick { display: none; }
   }
 </style>
 </head>
@@ -110,88 +162,91 @@
 
 <header>
   <img src="logo.png" alt="Sheet/Fr3aks">
-  <h1>🐦‍🔥 R.I.S.E.</h1>
-  <div class="muted">Rebuild &amp; Army Size Estimator</div>
+  <div id="title"><h1>🐦‍🔥 R.I.S.E.</h1><div class="muted">Rebuild &amp; Army Size Estimator</div></div>
+  <div id="headSlot"></div>
 </header>
 
-<nav class="tabs" aria-label="Sections">
-  <button class="tab" data-tab="setup"><b>Setup</b><span id="tabSetup">ID &amp; marches</span></button>
-  <button class="tab" data-tab="troops"><b>Troops</b><span id="tabTroops">0</span></button>
-  <button class="tab" data-tab="days"><b>Rebuild</b><span id="tabDays">—</span></button>
-  <button class="tab" data-tab="ratios"><b>Ratios</b><span id="tabRatios"></span></button>
+<nav class="tabs" aria-label="Steps">
+  <button class="tab" data-tab="setup"><b id="nameSetup">1 Setup</b><span id="tabSetup">ID &amp; marches</span></button>
+  <button class="tab" data-tab="troops"><b id="nameTroops">2 Troops</b><span id="tabTroops">0</span></button>
+  <button class="tab" data-tab="days"><b id="nameDays">3 Rebuild</b><span id="tabDays">—</span></button>
+  <button class="tab" data-tab="extras"><b>Extras</b><span>Ratios</span></button>
 </nav>
 
-<main>
+<!-- Phone layout. On a wide screen the script moves these same boxes into the desktop layout below. -->
+<main class="phone">
+  <h2 class="step" data-panel="setup">Step 1: tell us about you</h2>
+  <h2 class="step" data-panel="troops">Step 2: what do you have now?</h2>
+  <h2 class="step" data-panel="days">Step 3: days until rebuilt</h2>
 
-  <div class="col">
   <section data-panel="setup"><div class="body">
-    <h2>Your profile</h2>
-    <label>KS ID number<input id="ksid" inputmode="numeric" maxlength="20" placeholder="Your ID"></label>
-    <div class="g2">
-      <button id="load">Load</button>
-      <button id="save" class="primary">Save</button>
-    </div>
+    <label id="ksBox">Been here before? Your KS ID number<input id="ksid" inputmode="numeric" maxlength="20" placeholder="Your ID"></label>
+    <button id="load">Load my save</button>
+    <button id="save" class="primary">Save</button>
     <div id="msg" role="status"></div>
   </div></section>
 
   <section data-panel="setup"><div class="body">
-    <h2>Your marches</h2>
-    <label>Max march size<input id="size" inputmode="numeric" placeholder="e.g. 181,610"></label>
-    <div class="muted">Number of marches (Bear Hunt: joiner marches)</div>
-    <div class="g4" id="counts"></div>
-    <div class="muted">Bear Hunt lead march (your own, on top of the joiners)</div>
-    <div class="g2">
-      <button id="leadNo">No lead</button>
-      <button id="leadYes">+ 1 lead march</button>
+    <label id="sizeBox">Max march size<input id="size" inputmode="numeric" placeholder="e.g. 181,610"></label>
+    <div id="countsBox" style="display:flex;flex-direction:column;gap:4px">
+      <div class="muted">Number of marches (Bear Hunt: joiners)</div>
+      <div class="g4" id="counts"></div>
     </div>
-    <label id="leadBox">Lead march size<input id="leadSize" inputmode="numeric" placeholder="Blank = same as max march size"></label>
-    <div class="muted">Highest troop tier you have unlocked</div>
-    <div class="g3">
-      <label>Infantry<select id="max0"></select></label>
-      <label>Cavalry<select id="max1"></select></label>
-      <label>Archers<select id="max2"></select></label>
+    <div id="leadPick" style="display:flex;flex-direction:column;gap:4px">
+      <div class="muted">Bear Hunt lead march (your own)</div>
+      <div class="g2"><button id="leadNo">No lead</button><button id="leadYes">+ 1 lead march</button></div>
+    </div>
+    <label id="leadBox">Lead march size<input id="leadSize" inputmode="numeric" placeholder="Blank = same as max"></label>
+    <div id="maxBox" style="display:flex;flex-direction:column;gap:4px">
+      <div class="muted">Highest troop tier you have unlocked</div>
+      <div class="g3">
+        <label>Infantry<select id="max0"></select></label>
+        <label>Cavalry<select id="max1"></select></label>
+        <label>Archers<select id="max2"></select></label>
+      </div>
     </div>
   </div></section>
+  <button class="primary next" data-panel="setup" data-go="troops">Next: your troops →</button>
 
-  <section data-panel="ratios"><div class="body">
-    <h2>One march by ratio</h2>
-    <div class="muted">Infantry : Cavalry : Archers</div>
-    <div class="g2">
-      <button id="tabBear">Bear Hunt</button>
-      <button id="tabOther">Other events</button>
-    </div>
-    <div id="presets" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div id="saved" style="display:flex;flex-direction:column;gap:8px"></div>
-    <b>Custom ratio</b>
-    <div class="g3">
-      <label>Infantry %<input id="cInf" inputmode="numeric"></label>
-      <label>Cavalry %<input id="cCav" inputmode="numeric"></label>
-      <label>Archers %<input id="cArc" inputmode="numeric"></label>
-    </div>
-    <div class="g2">
-      <button id="useCustom">Show march</button>
-      <button id="addCustom">Keep this ratio</button>
-    </div>
-    <div id="customMsg" class="small">The three numbers must add to 100. You can keep up to 5 ratios. Press Save to store them.</div>
-    <a class="frak" id="frak" href="https://frakinator.streamlit.app/" target="_blank" rel="noopener">
-      <b>🔬 Find your optimal ratio (Frakinator)</b><span>Made by [685] Frak</span>
-    </a>
-    <div class="muted"><span id="marchName">One march</span> with <b id="active"></b></div>
-    <div class="g3 split" id="split"></div>
-    <div class="muted" id="leadTitle">Your lead march</div>
-    <div class="g3 split" id="leadSplit"></div>
-  </div></section>
-  </div>
-
-  <div class="col">
   <section data-panel="troops">
-    <div class="g2" style="padding:8px">
-      <button id="lean">Lean army</button>
-      <button id="even">Even 33:33:33</button>
+    <div id="styleBox" style="padding:8px">
+      <div class="g2"><button id="lean">Lean army</button><button id="even">Even 33:33:33</button></div>
     </div>
     <div class="hero"><div class="label">Total troops needed</div><div class="big" id="total">0</div></div>
-    <div class="body" id="troops"></div>
+    <div class="body">
+      <div class="troop">
+        <div class="row"><span>Infantry</span><span id="need0">0</span></div>
+        <div class="bar"><div id="bar0"></div></div>
+        <div class="have" id="have0">
+          <div class="lv head"><span>Tier</span><span>TG</span><span>How many</span><span></span></div>
+          <div id="rows0" style="display:flex;flex-direction:column;gap:6px"></div>
+          <button class="add" id="add0">+ Add another level</button>
+        </div>
+        <div class="row"><span class="muted">You have <b id="sum0">0</b></span><span class="status" id="status0"></span></div>
+      </div>
+      <div class="troop">
+        <div class="row"><span>Cavalry</span><span id="need1">0</span></div>
+        <div class="bar"><div id="bar1"></div></div>
+        <div class="have" id="have1">
+          <div class="lv head"><span>Tier</span><span>TG</span><span>How many</span><span></span></div>
+          <div id="rows1" style="display:flex;flex-direction:column;gap:6px"></div>
+          <button class="add" id="add1">+ Add another level</button>
+        </div>
+        <div class="row"><span class="muted">You have <b id="sum1">0</b></span><span class="status" id="status1"></span></div>
+      </div>
+      <div class="troop">
+        <div class="row"><span>Archers</span><span id="need2">0</span></div>
+        <div class="bar"><div id="bar2"></div></div>
+        <div class="have" id="have2">
+          <div class="lv head"><span>Tier</span><span>TG</span><span>How many</span><span></span></div>
+          <div id="rows2" style="display:flex;flex-direction:column;gap:6px"></div>
+          <button class="add" id="add2">+ Add another level</button>
+        </div>
+        <div class="row"><span class="muted">You have <b id="sum2">0</b></span><span class="status" id="status2"></span></div>
+      </div>
+    </div>
   </section>
+  <button class="primary next" data-panel="troops" data-go="days">Next: how long will it take? →</button>
 
   <section data-panel="days">
     <div class="hero">
@@ -200,23 +255,56 @@
       <div id="daysNote"></div>
     </div>
     <div class="body">
-      <label>Batch size, all camps<input id="batch" inputmode="numeric"></label>
+      <label id="batchBox">Batch size, all camps<input id="batch" inputmode="numeric"></label>
       <div class="g2">
-        <label>Speedups (days), all camps<input id="speed" inputmode="decimal" placeholder="0"></label>
-        <label>Batches per day, per camp<input id="perDay" inputmode="numeric"></label>
+        <label id="speedBox">Speedups (days)<input id="speed" inputmode="decimal" placeholder="0"></label>
+        <label id="perBox">Batches per day<input id="perDay" inputmode="numeric"></label>
       </div>
       <div class="subtabs">
         <button data-sub="0">Infantry<small id="sub0"></small></button>
         <button data-sub="1">Cavalry<small id="sub1"></small></button>
         <button data-sub="2">Archers<small id="sub2"></small></button>
-        <button data-sub="3">Promote<small id="sub3"></small></button>
+        <button data-sub="3" id="promoPick">Promote<small id="sub3"></small></button>
       </div>
       <div id="trainView" style="display:flex;flex-direction:column;gap:12px">
-        <div class="g2">
-          <button id="fromScreen">From my screen</button>
-          <button id="calculate">Calculate it</button>
+        <div id="timingBox"><div class="g2"><button id="fromScreen">Type the time</button><button id="calculate">Work it out for me</button></div></div>
+        <div id="askBox" style="display:flex;flex-direction:column;gap:8px">
+          <div class="ask"><span id="askText"></span><button id="helpBtn" aria-label="Help" aria-expanded="false">?</button></div>
+          <div class="tip" id="tip" hidden></div>
         </div>
-        <div id="camps"></div>
+        <div class="camp" id="campBox0">
+          <div class="row campName"><span>Infantry</span><span id="camp0"></span></div>
+          <div class="g2" id="screenTime0">
+            <label>Hours<input id="hours0" inputmode="numeric" aria-label="Infantry hours"></label>
+            <label>Minutes<input id="mins0" inputmode="numeric" aria-label="Infantry minutes"></label>
+          </div>
+          <label id="tierPick0">Tier you are training<select id="train0"></select></label>
+          <label id="pctPick0">Training speed %<input id="pct0" inputmode="decimal"></label>
+          <div class="small" id="batchTime0"></div>
+          <div class="small" id="used0"></div>
+        </div>
+        <div class="camp" id="campBox1">
+          <div class="row campName"><span>Cavalry</span><span id="camp1"></span></div>
+          <div class="g2" id="screenTime1">
+            <label>Hours<input id="hours1" inputmode="numeric" aria-label="Cavalry hours"></label>
+            <label>Minutes<input id="mins1" inputmode="numeric" aria-label="Cavalry minutes"></label>
+          </div>
+          <label id="tierPick1">Tier you are training<select id="train1"></select></label>
+          <label id="pctPick1">Training speed %<input id="pct1" inputmode="decimal"></label>
+          <div class="small" id="batchTime1"></div>
+          <div class="small" id="used1"></div>
+        </div>
+        <div class="camp" id="campBox2">
+          <div class="row campName"><span>Archers</span><span id="camp2"></span></div>
+          <div class="g2" id="screenTime2">
+            <label>Hours<input id="hours2" inputmode="numeric" aria-label="Archers hours"></label>
+            <label>Minutes<input id="mins2" inputmode="numeric" aria-label="Archers minutes"></label>
+          </div>
+          <label id="tierPick2">Tier you are training<select id="train2"></select></label>
+          <label id="pctPick2">Training speed %<input id="pct2" inputmode="decimal"></label>
+          <div class="small" id="batchTime2"></div>
+          <div class="small" id="used2"></div>
+        </div>
       </div>
       <div id="promoView" style="display:flex;flex-direction:column;gap:12px">
         <div class="muted">Troops below your highest tier, promoted up to it</div>
@@ -233,10 +321,7 @@
       <details id="buffs">
         <summary>Preview buffs<span id="buffSum"></span></summary>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <div class="g2">
-            <button id="buffMobilize">Mobilize +30%</button>
-            <button id="buffKvk">KvK prep +25%</button>
-          </div>
+          <div class="g2"><button id="buffMobilize">Mobilize +30%</button><button id="buffKvk">KvK prep +25%</button></div>
           <label>Appointment<select id="minister">
             <option value="">None</option><option value="chief">Chief Minister +10%</option><option value="noble">Noble Advisor +50%</option>
           </select></label>
@@ -245,16 +330,67 @@
       </details>
     </div>
   </section>
-  </div>
+  <div class="why" data-panel="days" id="missing"></div>
+  <button class="primary next" data-panel="days" id="save2">Save my plan</button>
+  <div id="msg2" data-panel="days" role="status" style="text-align:center"></div>
 
-  <div class="phoneSave">
-    <button id="save2" class="primary">Save</button>
-    <div id="msg2" role="status"></div>
-  </div>
-
+  <details class="card" data-panel="extras" id="ratioCard">
+    <summary>One march by ratio</summary>
+    <div class="body">
+      <div class="g2"><button id="tabBear">Bear Hunt</button><button id="tabOther">Other events</button></div>
+      <div class="muted" id="marchName"></div>
+      <table><thead><tr><th>Ratio</th><th>Infantry</th><th>Cavalry</th><th>Archers</th></tr></thead><tbody id="ratioRows"></tbody></table>
+      <b>Your own ratio</b>
+      <div class="g3">
+        <label>Infantry %<input id="cInf" inputmode="numeric"></label>
+        <label>Cavalry %<input id="cCav" inputmode="numeric"></label>
+        <label>Archers %<input id="cArc" inputmode="numeric"></label>
+      </div>
+      <table><tbody id="ownRow"></tbody></table>
+      <button id="addCustom">Keep this ratio</button>
+      <div id="customMsg" class="small">The three numbers must add to 100. You can keep up to 5 ratios. Press Save to store them.</div>
+      <a class="frak" id="frak" href="https://frakinator.streamlit.app/" target="_blank" rel="noopener">
+        <b>🔬 Find your optimal ratio (Frakinator)</b><span>Made by [685] Frak</span>
+      </a>
+    </div>
+  </details>
 </main>
 
-<footer>Made By <strong>Project Sheet/Fr3aks</strong>, KS ID Number: <strong>58403730</strong> | Cloudflare<br>v.3.5.2 "Ignite"</footer>
+<!-- Desktop layout -->
+<div class="desk">
+  <div class="strip">
+    <div id="dSize"></div><div id="dCounts"></div><div id="dLead"></div><div id="dLeadSize"></div>
+    <div id="dMax"></div><div id="dStyle"><span class="muted">Army style</span></div><div id="dBatch"></div><div id="dPer"></div><div id="dSpeed"></div>
+  </div>
+  <div class="stats">
+    <div class="box hero"><div class="t">Days until rebuilt</div><div class="num" id="bigDays">—</div><div class="muted" id="bigDaysNote"></div></div>
+    <div class="box"><div class="t">Troops still to train</div><div class="num" id="bigTrain">0</div><div class="muted" id="bigNeed"></div></div>
+    <div class="box"><div class="t">Army rebuilt</div><div class="num" id="bigPct">0%</div><div class="bar"><div id="bigBar"></div></div></div>
+  </div>
+  <div class="box">
+    <div class="timeBar"><b>Your troops</b><div id="dTiming"></div></div>
+    <div id="dAsk"></div>
+    <div>
+      <div class="trow th"><div>Troop</div><div>What you have</div><div>Need</div><div>Train</div><div>Time per batch</div><div>Days</div></div>
+      <div class="trow"><div>Infantry</div><div id="dHave0"></div><div id="dNeed0">0</div><div id="dTrain0">0</div><div id="dCamp0"></div><div id="dDays0">—</div></div>
+      <div class="trow"><div>Cavalry</div><div id="dHave1"></div><div id="dNeed1">0</div><div id="dTrain1">0</div><div id="dCamp1"></div><div id="dDays1">—</div></div>
+      <div class="trow"><div>Archers</div><div id="dHave2"></div><div id="dNeed2">0</div><div id="dTrain2">0</div><div id="dCamp2"></div><div id="dDays2">—</div></div>
+      <div class="trow total"><div>Total</div><div id="dSum">0</div><div id="dNeedAll">0</div><div id="dTrainAll">0</div><div></div><div id="dDaysAll">—</div></div>
+    </div>
+    <div id="dBuffs"></div>
+  </div>
+  <div class="box"><b>Rebuild timeline</b>
+    <div class="tl"><span>Infantry</span><div class="line"><i id="line0" style="background:#03dac6"></i></div><b id="lineText0"></b></div>
+    <div class="tl"><span>Cavalry</span><div class="line"><i id="line1" style="background:#bb86fc"></i></div><b id="lineText1"></b></div>
+    <div class="tl"><span>Archers</span><div class="line"><i id="line2" style="background:#ffb74d"></i></div><b id="lineText2"></b></div>
+  </div>
+  <div class="extras">
+    <div id="dRatio"></div>
+    <details class="card" id="promoCard"><summary>Promote troops</summary><div class="body" id="dPromo"></div></details>
+  </div>
+</div>
+
+<footer>Made By <strong>Project Sheet/Fr3aks</strong>, KS ID Number: <strong>58403730</strong> | Cloudflare<br>v.3.6.0 "Glide"</footer>
 
 <script>
 "use strict";
@@ -381,13 +517,13 @@ function renderPromotion() {
     $("promo" + i).textContent = text;
   });
   $("sub3").textContent = total ? fmt(total) : "none";
-  $("promoNote").textContent = !total ? "Give your troop rows a tier on the Troops tab to see promotion times."
+  $("promoNote").textContent = !total ? "Give your troop rows a tier to see promotion times."
     : unknown ? "The T11 training time is not confirmed yet, so T11 promotion cannot be worked out."
     : needSpeed ? "Enter your training speed % for each troop type you are promoting."
     : "Speedups to promote them all: " + (Math.ceil(totalDays * 10) / 10) + " days. Not taken out of your rebuild speedups.";
 }
 
-// Training and promotion never go above the highest tier picked on Setup.
+// Picking a training tier above your highest unlocked tier raises that setting too.
 function tierOptions(select, top, value) {
   select.innerHTML = Array.from({ length: top }, (_, k) => `<option value="${k + 1}">T${k + 1}</option>`).join("");
   select.value = value;
@@ -397,7 +533,7 @@ function drawTiers() {
     const top = Number(state.maxTier[i]);
     if (Number(state.camps[i].tier) > top) state.camps[i].tier = String(top);
     tierOptions($("max" + i), 11, state.maxTier[i]);
-    tierOptions($("train" + i), top, state.camps[i].tier);
+    tierOptions($("train" + i), 11, state.camps[i].tier);
   });
 }
 
@@ -405,9 +541,7 @@ let sub = 0;                    // which Rebuild tab is open (3 = Promote)
 function openSub(n) {
   sub = n;
   document.querySelectorAll("[data-sub]").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.sub) === n));
-  [...$("camps").children].forEach((el, i) => { el.hidden = i !== n; });
-  $("trainView").hidden = n === 3;
-  $("promoView").hidden = n !== 3;
+  showSub();
   render();
 }
 
@@ -466,16 +600,6 @@ const tgChoices = () => {
 };
 
 /* ===== Screen: build the boxes once ===== */
-$("troops").innerHTML = NAMES.map((n, i) => `
-  <div class="troop">
-    <div class="row"><span>${n}</span><span id="need${i}">0</span></div>
-    <div class="bar"><div id="bar${i}"></div></div>
-    <div class="lv head"><span>Tier</span><span>TG</span><span>How many</span><span></span></div>
-    <div id="rows${i}" style="display:flex;flex-direction:column;gap:6px"></div>
-    <button class="add" id="add${i}">+ Add another level</button>
-    <div class="row"><span class="muted">You have <b id="sum${i}">0</b></span><span class="status" id="status${i}"></span></div>
-  </div>`).join("");
-
 // Draw the level rows for one troop type.
 function drawRows(i) {
   const list = state.groups[i];
@@ -504,19 +628,6 @@ NAMES.forEach((n, i) => {
   $("add" + i).onclick = () => { state.groups[i].push(newGroup()); drawRows(i); render(); };
 });
 
-$("camps").innerHTML = NAMES.map((n, i) => `
-  <div class="troop">
-    <div class="row"><span>${n}</span><span id="camp${i}"></span></div>
-    <div class="g2" id="screenTime${i}">
-      <label>Hours<input id="hours${i}" inputmode="numeric"></label>
-      <label>Minutes<input id="mins${i}" inputmode="numeric"></label>
-    </div>
-    <label id="tierPick${i}">Tier you are training<select id="train${i}"></select></label>
-    <label id="pctPick${i}">Training speed % (from Bonus Overview)<input id="pct${i}" inputmode="decimal"></label>
-    <div class="small" id="batchTime${i}"></div>
-    <div class="small" id="used${i}"></div>
-  </div>`).join("");
-
 [3,4,5,6].forEach((c) => {
   const b = document.createElement("button");
   b.textContent = c; b.dataset.count = c;
@@ -525,28 +636,87 @@ $("camps").innerHTML = NAMES.map((n, i) => `
   $("counts").appendChild(b);
 });
 
+/* ===== Two layouts, one set of boxes ===== */
+const wide = window.matchMedia("(min-width: 960px)");
+// [box to move, where it goes on a wide screen]
+const MOVES = [
+  ["ksBox","headSlot"], ["load","headSlot"], ["save","headSlot"], ["msg","headSlot"],
+  ["sizeBox","dSize"], ["countsBox","dCounts"], ["leadPick","dLead"], ["leadBox","dLeadSize"], ["maxBox","dMax"],
+  ["styleBox","dStyle"], ["batchBox","dBatch"], ["perBox","dPer"], ["speedBox","dSpeed"],
+  ["timingBox","dTiming"], ["askBox","dAsk"],
+  ["have0","dHave0"], ["have1","dHave1"], ["have2","dHave2"],
+  ["campBox0","dCamp0"], ["campBox1","dCamp1"], ["campBox2","dCamp2"],
+  ["buffs","dBuffs"], ["promoView","dPromo"], ["ratioCard","dRatio"]
+];
+// Remember where each box started, so it can go back when the window narrows.
+const HOMES = MOVES.map(([id]) => {
+  const mark = document.createComment(id);
+  $(id).before(mark);
+  return mark;
+});
+function arrange() {
+  MOVES.forEach(([id, slot], n) => {
+    if (wide.matches) $(slot).appendChild($(id)); else HOMES[n].after($(id));
+  });
+  showSub();
+}
+// Phones show one camp at a time. Wide screens show every camp in the table.
+function showSub() {
+  [0,1,2].forEach((i) => {
+    $("campBox" + i).hidden = !wide.matches && i !== sub;
+    $("campBox" + i).querySelector(".campName").hidden = wide.matches;
+  });
+  $("trainView").hidden = sub === 3;
+  $("promoView").hidden = !wide.matches && sub !== 3;
+}
+
 /* ===== Screen: refresh the answers ===== */
+const visited = new Set();
+const list = (words) => words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " and " + words[words.length - 1];
+
+// What is still missing before the days can be worked out, in plain words.
+function missingText(need, plan) {
+  if (!state.size) return "your max march size";
+  const short = [0,1,2].filter((i) => need[i] > have(i));
+  if (!short.length) return "";
+  const wanted = [];
+  if (!batchSize()) wanted.push("batch size");
+  if (!whole(state.perDay)) wanted.push("batches per day");
+  const noTime = short.filter((i) => state.timing === "screen"
+    ? !batchMinutes(state.camps[i]) : speedPct(state.camps[i]) === null || !SECONDS[state.camps[i].tier]);
+  if (noTime.length) wanted.push(list(noTime.map((i) => NAMES[i])) +
+    (state.timing === "screen" ? " batch time" : " training speed %"));
+  return list(wanted);
+}
+
 function render() {
   document.querySelectorAll("[data-count]").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.count) === state.marches));
   $("lean").setAttribute("aria-pressed", state.mode === "lean");
   $("even").setAttribute("aria-pressed", state.mode === "even");
 
   const need = needs();
-  $("total").textContent = fmt(need[0] + need[1] + need[2]);
+  const needAll = need[0] + need[1] + need[2];
+  $("total").textContent = fmt(needAll);
 
-  let worst = 0, worstName = "", missing = false;
+  let worst = 0, worstName = "", missing = false, haveAll = 0, shortAll = 0, built = 0;
   const plan = rebuild(need);
+  const days = [];
   NAMES.forEach((n, i) => {
     const got = have(i), diff = got - need[i];
+    haveAll += got; shortAll += Math.max(0, -diff); built += Math.min(got, need[i]);
     $("sum" + i).textContent = fmt(got);
-    $("need" + i).textContent = fmt(need[i]);
+    $("need" + i).textContent = $("dNeed" + i).textContent = fmt(need[i]);
+    $("dTrain" + i).textContent = fmt(Math.max(0, -diff));
     $("bar" + i).style.width = need[i] ? Math.min(100, got / need[i] * 100) + "%" : "0";
     const st = $("status" + i);
     st.classList.toggle("short", diff < 0);
     st.textContent = !state.size ? "" : diff < 0 ? "Train " + fmt(-diff) : "Covered, " + fmt(diff) + " spare";
 
     const camp = plan[i], d = camp ? camp.days : null;
-    $("camp" + i).textContent = !state.size ? "" : d === null ? "Fill in boxes" : diff >= 0 ? "Covered" : d + " days";
+    days[i] = !state.size ? null : diff >= 0 ? 0 : d;
+    $("camp" + i).textContent = !state.size ? "" : diff >= 0 ? "Covered" : d === null ? "Needs a time" : d + " days";
+    $("dDays" + i).textContent = days[i] === null ? "—" : days[i] === 0 ? (diff >= 0 ? "Ready" : "0") : fmt(days[i]);
+    $("sub" + i).textContent = !state.size ? "—" : diff >= 0 ? "✓ covered" : d === null ? "! needs time" : "✓ " + fmt(d) + " days";
     const used = camp && state.size && !plan.includes(null) ? camp.speedDays : 0;
     $("used" + i).textContent = used ? "Gets " + (Math.round(used * 10) / 10 || "under 0.1") + " days of your speedups" : "";
     if (d === null) missing = true;
@@ -554,11 +724,27 @@ function render() {
   });
 
   const unknown = !state.size || missing;
-  $("days").textContent = unknown ? "—" : fmt(worst);
-  $("daysNote").textContent = !state.size ? "Enter your max march size first"
-    : missing ? "Fill in every camp that needs troops"
+  const wanted = missingText(need, plan);
+  const note = wanted ? "Still needed: " + wanted
     : worstName ? "Longest wait: " + worstName
     : need.every((v, i) => have(i) >= v) ? "You are fully rebuilt" : "Your speedups cover it";
+  $("days").textContent = $("bigDays").textContent = unknown ? "—" : fmt(worst);
+  $("daysNote").textContent = $("bigDaysNote").textContent = note;
+  $("missing").textContent = wanted ? "Still needed: " + wanted : "";
+
+  const pct = needAll ? Math.floor(built / needAll * 100) : 0;
+  $("bigTrain").textContent = $("dTrainAll").textContent = fmt(shortAll);
+  $("bigNeed").textContent = "of " + fmt(needAll) + " needed";
+  $("bigPct").textContent = pct + "%";
+  $("bigBar").style.width = pct + "%";
+  $("dSum").textContent = fmt(haveAll);
+  $("dNeedAll").textContent = fmt(needAll);
+  $("dDaysAll").textContent = unknown ? "—" : fmt(worst) + " days";
+  const longest = Math.max(1, ...days.map((d) => d || 0));
+  days.forEach((d, i) => {
+    $("line" + i).style.width = d ? Math.max(1, d / longest * 100) + "%" : "0";
+    $("lineText" + i).textContent = !state.size ? "" : d === null ? "Needs a time" : need[i] <= have(i) ? "Ready" : fmt(d) + " days";
+  });
 
   renderRatios();
 
@@ -569,7 +755,11 @@ function render() {
   const calc = state.timing === "calc";
   $("fromScreen").setAttribute("aria-pressed", !calc);
   $("calculate").setAttribute("aria-pressed", calc);
-  $("buffs").hidden = !calc && sub !== 3;
+  $("askText").textContent = calc ? "What are you training, and how fast?" : "How long does one batch take?";
+  $("tip").innerHTML = calc
+    ? "Pick the tier you are training. For <b>Training speed %</b>, open Bonus Overview and copy the number, without temporary buffs."
+    : "Open your camp, set your batch size, and copy the time on the <b>Train</b> button.<br><br><span class=\"trainPic\">Train<br>🕐 13:00:38</span> → 13 hours, 0 minutes";
+  $("buffs").hidden = !calc && !wide.matches && sub !== 3;
   $("buffSum").textContent = buffPct() ? " (+" + buffPct() + "%)" : "";
   state.camps.forEach((camp, i) => {
     $("screenTime" + i).hidden = calc;
@@ -578,32 +768,58 @@ function render() {
     let text = "";
     if (calc) {
       const normal = batchMinutes(camp), boosted = batchMinutes(camp, buffPct());
-      if (!SECONDS[camp.tier]) text = "The T" + camp.tier + " time is not confirmed yet. Use From my screen.";
+      if (!SECONDS[camp.tier]) text = "The T" + camp.tier + " time is not confirmed yet. Use Type the time.";
       else if (normal) text = "One batch takes " + span(normal) + (buffPct() ? ". With buffs: " + span(boosted) : "");
     }
     $("batchTime" + i).textContent = text;
   });
   renderPromotion();
-  plan.forEach((c, i) => {
-    $("sub" + i).textContent = !state.size || !c ? "—" : need[i] <= have(i) ? "covered" : fmt(c.days) + " days";
-  });
 
-  const total = need[0] + need[1] + need[2];
   $("tabSetup").textContent = state.size ? state.marches + (state.lead ? " + lead" : " marches") : "ID & marches";
-  $("tabTroops").textContent = total >= 1e6 ? (total / 1e6).toFixed(2) + "M" : fmt(total);
+  $("tabTroops").textContent = needAll >= 1e6 ? (needAll / 1e6).toFixed(2) + "M" : fmt(needAll);
   $("tabDays").textContent = unknown ? "—" : fmt(worst) + " days";
-  $("tabRatios").textContent = state.active.join(":");
+  // A tick on each finished step.
+  [["setup","Setup",1,!!state.size], ["troops","Troops",2,!!state.size && visited.has("troops")], ["days","Rebuild",3,!unknown]]
+    .forEach(([key, name, number, done]) => {
+      $("name" + key[0].toUpperCase() + key.slice(1)).textContent = (done ? "✓ " : number + " ") + name;
+      document.querySelector('[data-tab="' + key + '"]').classList.toggle("done", done);
+    });
 }
 
-function ratioButton(r, note) {
-  const b = document.createElement("button");
-  b.className = "ratio";
-  const left = document.createElement("span"), right = document.createElement("span");
-  left.textContent = r.join(":"); right.textContent = note; right.className = "muted";
-  b.append(left, right);
-  b.setAttribute("aria-pressed", r.join() === state.active.join());
-  b.onclick = () => { state.active = r.slice(); render(); };
-  return b;
+// One march split by a ratio. Archers take the rounding difference.
+function splitMarch(size, r) {
+  const inf = Math.round(size * r[0] / 100), cav = Math.round(size * r[1] / 100);
+  return [inf, cav, Math.max(0, size - inf - cav)];
+}
+function ratioRow(r, note, remove) {
+  const tr = document.createElement("tr"), first = document.createElement("td");
+  first.textContent = r.join(":");
+  if (note) { const s = document.createElement("small"); s.textContent = note; first.appendChild(s); }
+  if (remove) {
+    const del = document.createElement("button");
+    del.textContent = "✕";
+    del.setAttribute("aria-label", "Remove ratio " + r.join(":"));
+    del.onclick = remove;
+    first.appendChild(del);
+  }
+  tr.appendChild(first);
+  const sizes = [state.size], lead = leadMarch();
+  if (state.tab === "bear" && lead && lead !== state.size) sizes.push(lead);
+  const splits = sizes.map((s) => splitMarch(s, r));
+  [0,1,2].forEach((i) => {
+    const td = document.createElement("td");
+    td.textContent = fmt(splits[0][i]);
+    if (splits[1]) { const s = document.createElement("small"); s.textContent = "lead " + fmt(splits[1][i]); td.appendChild(s); }
+    tr.appendChild(td);
+  });
+  return tr;
+}
+
+// The three custom boxes as a ratio, or null when they do not add to 100.
+function ownRatio() {
+  const boxes = ["cInf","cCav","cArc"].map((id) => $(id).value.trim());
+  const r = boxes.map(Number);
+  return boxes.some((v) => v !== "") && r.every((v) => Number.isInteger(v) && v >= 0) && r[0] + r[1] + r[2] === 100 ? r : null;
 }
 
 function renderRatios() {
@@ -611,34 +827,17 @@ function renderRatios() {
   $("tabBear").setAttribute("aria-pressed", bear);
   $("tabOther").setAttribute("aria-pressed", !bear);
   $("frak").hidden = !bear;     // Frakinator is a Bear Hunt tool only
+  const lead = bear && state.lead;
+  $("marchName").textContent = !lead ? "Troops in one march"
+    : leadMarch() === state.size ? "Troops in each joiner march and your lead march" : "Troops in each joiner march, with your lead below";
 
-  const presets = bear ? BEAR.map((r) => [r, "Bear Hunt"]) : OTHER;
-  $("presets").replaceChildren(...presets.map((p) => ratioButton(p[0], p[1])));
-
-  const mine = state.custom.filter((c) => c.tab === state.tab);
-  $("saved").replaceChildren(...mine.map((c) => {
-    const wrap = document.createElement("div");
-    wrap.className = "saved";
-    const del = document.createElement("button");
-    del.textContent = "✕";
-    del.setAttribute("aria-label", "Remove ratio " + c.r.join(":"));
-    del.onclick = () => { state.custom.splice(state.custom.indexOf(c), 1); render(); };
-    wrap.append(ratioButton(c.r, "Mine"), del);
-    return wrap;
-  }));
-
-  const r = state.active;
-  const split = (size) => {
-    const inf = Math.round(size * r[0] / 100), cav = Math.round(size * r[1] / 100);
-    return [inf, cav, Math.max(0, size - inf - cav)]
-      .map((v, i) => `<div><b>${fmt(v)}</b><span>${NAMES[i]}</span></div>`).join("");
-  };
-  $("active").textContent = r.join(":");
-  $("split").innerHTML = split(state.size);
-  const showLead = bear && state.lead;
-  $("marchName").textContent = showLead ? "Each joiner march" : "One march";
-  $("leadTitle").hidden = $("leadSplit").hidden = !showLead;
-  $("leadSplit").innerHTML = split(leadMarch());
+  const presets = bear ? BEAR.map((r) => ratioRow(r)) : OTHER.map((o) => ratioRow(o[0], o[1]));
+  const mine = state.custom.filter((c) => c.tab === state.tab).map((c) =>
+    ratioRow(c.r, "Mine", () => { state.custom.splice(state.custom.indexOf(c), 1); render(); }));
+  $("ratioRows").replaceChildren(...presets, ...mine);
+  const own = ownRatio();
+  $("ownRow").replaceChildren(...(own ? [ratioRow(own)] : []));
+  $("addCustom").disabled = !own;
 }
 
 /* ===== Typing ===== */
@@ -670,7 +869,11 @@ $("perDay").oninput = (e) => { state.perDay = e.target.value; render(); };
 $("speed").oninput = (e) => { state.speed = e.target.value; render(); };
 $("batch").oninput = (e) => { state.batch = e.target.value; render(); };
 NAMES.forEach((n, i) => {
-  $("train" + i).onchange = (e) => { state.camps[i].tier = e.target.value; render(); };
+  $("train" + i).onchange = (e) => {
+    state.camps[i].tier = e.target.value;
+    if (Number(e.target.value) > Number(state.maxTier[i])) state.maxTier[i] = e.target.value;
+    drawTiers(); render();
+  };
   ["hours","mins","pct"].forEach((k) => {
     $(k + i).oninput = (e) => {
       state.camps[i][k] = e.target.value;
@@ -701,33 +904,31 @@ document.querySelectorAll("[data-sub]").forEach((b) => { b.onclick = () => openS
 $("lean").onclick = () => { state.mode = "lean"; render(); };
 $("even").onclick = () => { state.mode = "even"; render(); };
 
-function openTab(tab) {
-  state.tab = tab;
-  state.active = (tab === "bear" ? BEAR[0] : OTHER[0][0]).slice();
-  render();
-}
+function openTab(tab) { state.tab = tab; render(); }
 $("tabBear").onclick = () => openTab("bear");
 $("tabOther").onclick = () => openTab("other");
 
 /* ===== Custom ratios ===== */
-function readCustom() {
-  const boxes = ["cInf","cCav","cArc"].map((id) => $(id).value.trim());
-  const r = boxes.map(Number);
-  const ok = boxes.some((v) => v !== "") && r.every((v) => Number.isInteger(v) && v >= 0) && r[0] + r[1] + r[2] === 100;
-  $("customMsg").textContent = ok ? "Press Save to store your ratios."
-    : "Those add to " + (r[0] + r[1] + r[2] || 0) + ". Use whole numbers that add to 100.";
-  return ok ? r : null;
-}
-$("useCustom").onclick = () => { const r = readCustom(); if (r) { state.active = r; render(); } };
+["cInf","cCav","cArc"].forEach((id) => {
+  $(id).oninput = () => {
+    const sum = ["cInf","cCav","cArc"].reduce((t, k) => t + (Number($(k).value) || 0), 0);
+    $("customMsg").textContent = ownRatio() ? "Press Keep this ratio, then Save." : "These add to " + sum + ". Use whole numbers that add to 100.";
+    render();
+  };
+});
 $("addCustom").onclick = () => {
-  const r = readCustom();
+  const r = ownRatio();
   if (!r) return;
   if (!state.custom.some((c) => c.tab === state.tab && c.r.join() === r.join())) {
     state.custom.push({ tab: state.tab, r });
     if (state.custom.length > MAX_SAVED) state.custom.shift();   // oldest goes first
   }
-  state.active = r;
   render();
+};
+
+$("helpBtn").onclick = () => {
+  $("tip").hidden = !$("tip").hidden;
+  $("helpBtn").setAttribute("aria-expanded", !$("tip").hidden);
 };
 
 /* ===== Save and Load ===== */
@@ -738,7 +939,7 @@ function say(text, bad) {
 function currentId() {
   const id = $("ksid").value.trim();
   if (/^\d{1,20}$/.test(id)) return id;
-  openView("setup");
+  goTo("setup");
   say("Enter your KS ID (numbers only).", true);
   return "";
 }
@@ -801,21 +1002,25 @@ $("save").onclick = () => {
   });
 };
 
-/* ===== Phone tabs ===== */
+/* ===== Phone steps ===== */
 function openView(view) {
   document.body.dataset.view = view;
+  visited.add(view);
   document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === view));
 }
-document.querySelectorAll("[data-tab]").forEach((b) => {
-  b.onclick = () => {
-    openView(b.dataset.tab);
-    const top = document.querySelector("main").offsetTop - document.querySelector(".tabs").offsetHeight;
-    if (window.scrollY > top) window.scrollTo(0, top);
-  };
-});
+function goTo(view) {
+  openView(view);
+  render();
+  const top = document.querySelector("main").offsetTop - document.querySelector(".tabs").offsetHeight;
+  if (window.scrollY > top) window.scrollTo(0, top);
+}
+document.querySelectorAll("[data-tab]").forEach((b) => { b.onclick = () => goTo(b.dataset.tab); });
+document.querySelectorAll("[data-go]").forEach((b) => { b.onclick = () => goTo(b.dataset.go); });
 $("save2").onclick = () => $("save").onclick();
 
+wide.addEventListener("change", () => { arrange(); render(); });
 openView("setup");
+arrange();
 fillBoxes();
 openSub(0);
 </script>
