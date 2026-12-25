@@ -1,6 +1,6 @@
 Updated: December 24, 2026
 
-# 🌅 R.I.S.E. — Rebuild & Army Size Estimator
+# 🐦‍🔥 R.I.S.E. — Rebuild & Army Size Estimator
 For players rebuilding an army after a transfer or getting zeroed. It shows how many troops you need, what you still have to train, and about how many days that will take.
 
 ### ⚡ Quick Start
@@ -9,8 +9,12 @@ For players rebuilding an army after a transfer or getting zeroed. It shows how 
 3. **Pick an army type:**
    * **Lean army:** only as many of each troop as your biggest ratio needs.
    * **Even 33:33:33:** the same number of all three.
-4. **You have:** enter your current Infantry, Cavalry and Archers. The bars show your progress.
+4. **Your troops:** for each type, pick the tier, the TG level and how many you have. For a mix, press **+ Add another level** and fill in one row per level. The rows are added up for you.
 5. **Press Save** to keep your numbers.
+
+On a phone, use the tabs: **Setup**, **Troops**, **Rebuild** and **Ratios**.
+
+All levels count toward your totals, including lower tier troops you are holding to promote on a KvK troop day. Locked levels (TG9, TG10, T12) open later.
 
 ### ⏳ Days until rebuilt
 For each camp that still needs troops, copy these from your training screen:
@@ -34,4 +38,4 @@ Enter three numbers that add to 100, then press **Keep this ratio**. You can kee
 A ratio you keep can raise your troop targets.
 
 ### 🔒 About saving
-There is no password. Anyone who knows your KS ID can load or replace your save. Only troop numbers are stored.
+There is no password. Anyone who knows your KS ID can load or replace your save. Only your troop numbers, levels and ratios are saved. To stop abuse, you can save 20 times an hour and 60 times a day.

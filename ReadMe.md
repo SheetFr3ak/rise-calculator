@@ -95,6 +95,20 @@ Delete one player's save. This cannot be undone:
 DELETE FROM profiles WHERE ks_id = '58403730';
 ```
 
+## Checking for abuse (D1 Console)
+
+Lists anyone who went over the limit in the last 30 days, with the last KS ID they tried. No rows means nobody has. This table appears after the first save.
+```sql
+SELECT * FROM save_limits
+WHERE (length(period) = 13 AND count > 20) OR (length(period) = 10 AND count > 60)
+ORDER BY period DESC;
+```
+The `who` column is a scrambled internet address, not a name.
+
+## Unlocking TG9, TG10 and T12
+
+In `public/index.html`, find **Settings you can change**. TG9 and TG10 open by themselves on `TG_9_10_OPENS`. For T12, type its date into `T12_OPENS` as year-month-day when you know it.
+
 ## Changing the preset ratios
 
 In `public/index.html`, find **Settings you can change** and edit `BEAR` or `OTHER`. Each line must add to 100.
@@ -103,5 +117,5 @@ In `public/index.html`, find **Settings you can change** and edit `BEAR` or `OTH
 
 - No password: anyone who knows a KS ID can load or replace that save.
 - There is no list or search of IDs on the site.
-- There is no limit on how often someone can save. If it is ever abused, ask for one to be added.
+- Each visitor can save 20 times an hour and 60 times a day. The day resets at 00:00 UTC. To change this, edit `SAVES_PER_HOUR` and `SAVES_PER_DAY` in `src/worker.js`.
 - To show the guide on the portal card, add `Guide.md` where your other guides live, under the name `guide-rise.md`.
