@@ -1,7 +1,7 @@
 /*
   R.I.S.E. — Rebuild & Army Size Estimator
   Made By Project Sheet/Fr3aks, KS ID Number: 58403730
-  File: src/worker.js   Version: v.2.0.0 "Ember"
+  File: src/worker.js   Version: v.3.4.0 "Flare"
 
   This handles Load and Save. It only answers for one exact KS ID at a time.
   There is no way to list or search IDs.
@@ -100,6 +100,8 @@ function clean(p) {
     size: num(p.size),
     marches: [3, 4, 5, 6].includes(p.marches) ? p.marches : 6,
     mode: p.mode === "even" ? "even" : "lean",
+    lead: p.lead === true,
+    leadSize: num(p.leadSize),
     // One row per troop level. A page that only sends one number per type still saves.
     groups: [0, 1, 2].map((i) => {
       const list = Array.isArray(p.groups?.[i]) ? p.groups[i] : [{ count: p.have?.[i] }];
@@ -107,9 +109,19 @@ function clean(p) {
     }),
     camps: [0, 1, 2].map((i) => {
       const c = p.camps?.[i] ?? {};
-      return { batch: text(c.batch), hours: text(c.hours), mins: text(c.mins), speed: text(c.speed) };
+      return { batch: text(c.batch), hours: text(c.hours), mins: text(c.mins), pct: text(c.pct), tier: tiers.includes(c.tier) ? c.tier : "10" };
     }),
+    // One shared speedup pool. Older pages sent one number per camp.
+    speed: text(p.speed ?? ([0, 1, 2].reduce((t, i) => t + (parseFloat(p.camps?.[i]?.speed) || 0), 0) || "")),
+    batch: text(p.batch),
     perDay: text(p.perDay),
+    timing: p.timing === "calc" ? "calc" : "screen",
+    buffs: {
+      mobilize: p.buffs?.mobilize === true,
+      kvk: p.buffs?.kvk === true,
+      minister: pick(p.buffs?.minister, ["chief", "noble"])
+    },
+    maxTier: [0, 1, 2].map((i) => (tiers.includes(p.maxTier?.[i]) && p.maxTier[i] !== "12" ? p.maxTier[i] : "10")),
     tab: p.tab === "other" ? "other" : "bear",
     active: isRatio(p.active) ? p.active : [1, 10, 89],
     custom: (Array.isArray(p.custom) ? p.custom : [])

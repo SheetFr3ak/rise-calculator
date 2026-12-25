@@ -2,7 +2,7 @@
 <!--
   R.I.S.E. — Rebuild & Army Size Estimator
   Made By Project Sheet/Fr3aks, KS ID Number: 58403730
-  File: public/index.html   Version: v.2.0.0 "Ember"
+  File: public/index.html   Version: v.3.5.0 "Talon"
   This is the page players see. All the math happens here.
 -->
 <html lang="en">
@@ -27,6 +27,7 @@
   .hero .big { font-size: 42px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
   .muted { color: #aaa; }
   .small { color: #999; font-size: 12px; }
+  .row span:last-child { text-align: right; }
   label { display: flex; flex-direction: column; gap: 4px; color: #aaa; min-width: 0; }
   select { width: 100%; min-width: 0; height: 44px; padding: 0 8px; background: #121212; border: 1px solid #444; border-radius: 8px; color: #fff; font: inherit; font-size: 16px; }
   select option:disabled { color: #666; }
@@ -59,6 +60,12 @@
   footer strong { color: #bb86fc; }
   footer { margin: 6px 14px 0; padding: 16px 0 24px; border-top: 1px solid #333; text-align: center; color: #999; font-size: 12px; }
   [hidden] { display: none !important; }
+  .subtabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+  .subtabs button { min-height: 52px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; line-height: 1.3; }
+  .subtabs small { font-size: 11px; font-weight: 600; color: #aaa; }
+  .subtabs button[aria-pressed="true"] { border-color: #bb86fc; background: rgba(187,134,252,.16); color: #fff; }
+  #camps .troop { border-bottom: 0; padding: 0; }
+  summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: #bb86fc; }
   .lv { display: grid; grid-template-columns: minmax(0,74px) minmax(0,92px) minmax(0,1fr) 36px; gap: 6px; align-items: center; }
   .lv select, .lv input { padding: 0 6px; }
   .lv.head { color: #aaa; font-size: 12px; }
@@ -120,8 +127,20 @@
   <section data-panel="setup"><div class="body">
     <h2>Your marches</h2>
     <label>Max march size<input id="size" inputmode="numeric" placeholder="e.g. 181,610"></label>
-    <div class="muted">Number of marches</div>
+    <div class="muted">Number of marches (Bear Hunt: joiner marches)</div>
     <div class="g4" id="counts"></div>
+    <div class="muted">Bear Hunt lead march (your own, on top of the joiners)</div>
+    <div class="g2">
+      <button id="leadNo">No lead</button>
+      <button id="leadYes">+ 1 lead march</button>
+    </div>
+    <label id="leadBox">Lead march size<input id="leadSize" inputmode="numeric" placeholder="Blank = same as max march size"></label>
+    <div class="muted">Highest troop tier you have unlocked</div>
+    <div class="g3">
+      <label>Infantry<select id="max0"></select></label>
+      <label>Cavalry<select id="max1"></select></label>
+      <label>Archers<select id="max2"></select></label>
+    </div>
   </div></section>
 
   <section data-panel="troops">
@@ -135,14 +154,54 @@
 
   <section data-panel="days">
     <div class="hero">
-      <div class="label">Days until rebuilt</div>
+      <div class="label">Days Until Rebuilt</div>
       <div class="big" id="days">—</div>
       <div id="daysNote"></div>
     </div>
     <div class="body">
-      <div id="camps"></div>
-      <label>Batches you start per day, per camp<input id="perDay" inputmode="numeric"></label>
-      <div class="small">Use the batch size and time shown on your training screen. Temporary appointments and buffs are not added to this total.</div>
+      <label>Batch size, all camps<input id="batch" inputmode="numeric"></label>
+      <div class="g2">
+        <label>Speedups (days), all camps<input id="speed" inputmode="decimal" placeholder="0"></label>
+        <label>Batches per day, per camp<input id="perDay" inputmode="numeric"></label>
+      </div>
+      <div class="subtabs">
+        <button data-sub="0">Infantry<small id="sub0"></small></button>
+        <button data-sub="1">Cavalry<small id="sub1"></small></button>
+        <button data-sub="2">Archers<small id="sub2"></small></button>
+        <button data-sub="3">Promote<small id="sub3"></small></button>
+      </div>
+      <div id="trainView" style="display:flex;flex-direction:column;gap:12px">
+        <div class="g2">
+          <button id="fromScreen">From my screen</button>
+          <button id="calculate">Calculate it</button>
+        </div>
+        <div id="camps"></div>
+      </div>
+      <div id="promoView" style="display:flex;flex-direction:column;gap:12px">
+        <div class="muted">Troops below your highest tier, promoted up to it</div>
+        <div class="row"><span>Infantry</span><span id="promo0"></span></div>
+        <div class="row"><span>Cavalry</span><span id="promo1"></span></div>
+        <div class="row"><span>Archers</span><span id="promo2"></span></div>
+        <div id="promoSpeeds" class="g3">
+          <label>Infantry speed %<input id="pspd0" inputmode="decimal"></label>
+          <label>Cavalry speed %<input id="pspd1" inputmode="decimal"></label>
+          <label>Archers speed %<input id="pspd2" inputmode="decimal"></label>
+        </div>
+        <div class="small" id="promoNote"></div>
+      </div>
+      <details id="buffs">
+        <summary>Preview buffs<span id="buffSum"></span></summary>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="g2">
+            <button id="buffMobilize">Mobilize +30%</button>
+            <button id="buffKvk">KvK prep +25%</button>
+          </div>
+          <label>Appointment<select id="minister">
+            <option value="">None</option><option value="chief">Chief Minister +10%</option><option value="noble">Noble Advisor +50%</option>
+          </select></label>
+          <div class="small">Days stay at your normal speed. Leave buffs out of your training speed %, or they get counted twice.</div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -169,8 +228,10 @@
     <a class="frak" id="frak" href="https://frakinator.streamlit.app/" target="_blank" rel="noopener">
       <b>🔬 Find your optimal ratio (Frakinator)</b><span>Made by [685] Frak</span>
     </a>
-    <div class="muted">One march with <b id="active"></b></div>
+    <div class="muted"><span id="marchName">One march</span> with <b id="active"></b></div>
     <div class="g3 split" id="split"></div>
+    <div class="muted" id="leadTitle">Your lead march</div>
+    <div class="g3 split" id="leadSplit"></div>
   </div></section>
 
   <div class="phoneSave">
@@ -180,7 +241,7 @@
 
 </main>
 
-<footer>Made By <strong>Project Sheet/Fr3aks</strong>, KS ID Number: <strong>58403730</strong> | Cloudflare<br>v.2.0.0 "Ember"</footer>
+<footer>Made By <strong>Project Sheet/Fr3aks</strong>, KS ID Number: <strong>58403730</strong> | Cloudflare<br>v.3.5.0 "Talon"</footer>
 
 <script>
 "use strict";
@@ -189,7 +250,7 @@
 // Ratios are [Infantry, Cavalry, Archers]. Each line must add to 100.
 const BEAR = [[1,10,89],[5,5,90],[1,9,90],[0,16,84]];
 const OTHER = [
-  [[60,40,0],"Attack / defense"],
+  [[60,40,0],"Garrison"],
   [[60,20,20],"Garrison"],
   [[60,30,10],"Offense"],
   [[50,20,30],"Offense"],
@@ -200,6 +261,10 @@ const MAX_SAVED = 5;            // custom ratios per player
 // Leave "" to keep something locked.
 const TG_9_10_OPENS = "2027-03-15";
 const T12_OPENS = "";
+// Base seconds to train ONE troop of each tier, before any bonus. 0 = not confirmed yet.
+const SECONDS = { 1:12, 2:17, 3:24, 4:32, 5:44, 6:60, 7:83, 8:113, 9:131, 10:152, 11:180 };   // T5 to T11 checked against the game
+// Training speed buffs, in percent.
+const BUFF_MOBILIZE = 30, BUFF_KVK = 25, BUFF_CHIEF = 10, BUFF_NOBLE = 50;
 
 const NAMES = ["Infantry","Cavalry","Archers"];
 const $ = (id) => document.getElementById(id);
@@ -212,8 +277,14 @@ const have = (i) => state.groups[i].reduce((sum, g) => sum + g.count, 0);
 
 const freshState = () => ({
   size: 0, marches: 6, mode: "lean",
+  lead: false, leadSize: 0,       // the extra Bear Hunt lead march
   groups: [0,1,2].map(() => [newGroup()]),   // one row per troop level
-  camps: [0,1,2].map(() => ({ batch: "", hours: "", mins: "", speed: "" })),
+  camps: [0,1,2].map(() => ({ batch: "", hours: "", mins: "", pct: "", tier: "10" })),
+  timing: "screen",             // "screen" = typed times, "calc" = worked out
+  buffs: { mobilize: false, kvk: false, minister: "" },
+  maxTier: ["10","10","10"],  // highest tier unlocked: the cap for training and promotion
+  batch: "",                    // batch size for all camps; a camp's own box overrides it
+  speed: "",                    // training speedups in days, shared by all three camps
   perDay: "3",
   tab: "bear",
   active: [1,10,89],
@@ -223,26 +294,143 @@ let state = freshState();
 let loadedId = "";              // which ID this screen's numbers came from
 
 /* ===== Math ===== */
+// Size of the Bear Hunt lead march, or 0 when there is none.
+const leadMarch = () => (state.lead ? state.leadSize || state.size : 0);
+
 // How many of each troop type are needed to fill every march.
+// Bear Hunt is the joiner marches plus the lead. Other events are the marches only.
+// For each troop type the bigger of the two is what you need.
 function needs() {
-  const all = BEAR.concat(OTHER.map((o) => o[0]), state.custom.map((c) => c.r));
-  let need = [0,1,2].map((i) => Math.round(state.size * Math.max(...all.map((r) => r[i])) / 100) * state.marches);
+  const bear = BEAR.concat(state.custom.filter((c) => c.tab === "bear").map((c) => c.r));
+  const other = OTHER.map((o) => o[0]).concat(state.custom.filter((c) => c.tab === "other").map((c) => c.r));
+  const share = (size, list, i) => Math.round(size * Math.max(...list.map((r) => r[i])) / 100);
+  let need = [0,1,2].map((i) => Math.max(
+    share(state.size, bear, i) * state.marches + (state.size ? share(leadMarch(), bear, i) : 0),
+    share(state.size, other, i) * state.marches
+  ));
   if (state.mode === "even") { const m = Math.max(...need); need = [m,m,m]; }
   return need;
 }
 
-// Days for one camp. Returns null when boxes are still empty.
-function campDays(short, camp) {
-  if (short <= 0) return 0;
-  const batch = whole(camp.batch);
-  const minutes = whole(camp.hours) * 60 + whole(camp.mins);
-  if (!batch || !minutes) return null;
-  const perDay = Math.min(whole(state.perDay), 1440 / minutes);
-  if (!perDay) return null;
-  const speedMinutes = (parseFloat(camp.speed) || 0) * 1440;
-  const covered = Math.floor(Math.max(0, speedMinutes) / minutes);
-  const left = Math.max(0, Math.ceil(short / batch) - covered);
-  return Math.ceil(left / perDay);
+// Extra training speed from the buffs that are ticked.
+const buffPct = () => (state.buffs.mobilize ? BUFF_MOBILIZE : 0) + (state.buffs.kvk ? BUFF_KVK : 0) +
+  (state.buffs.minister === "chief" ? BUFF_CHIEF : state.buffs.minister === "noble" ? BUFF_NOBLE : 0);
+
+// A camp's normal training speed %, or null when the box is empty.
+const speedPct = (camp) => { const v = parseFloat(camp.pct); return v >= 0 ? v : null; };
+
+// A camp's own batch size if it has one, otherwise the shared one.
+const batchOf = (camp) => whole(camp.batch) || whole(state.batch);
+
+// Minutes for one batch. 0 means there is not enough filled in.
+function batchMinutes(camp, extra) {
+  if (state.timing === "screen") return whole(camp.hours) * 60 + whole(camp.mins);
+  const base = SECONDS[camp.tier], pct = speedPct(camp);
+  if (!base || pct === null) return 0;
+  return Math.floor(batchOf(camp) * base / (1 + (pct + (extra || 0)) / 100)) / 60;
+}
+
+function span(minutes) {
+  const total = Math.round(minutes), d = Math.floor(total / 1440), h = Math.floor(total % 1440 / 60), m = total % 60;
+  return ((d ? d + "d " : "") + (h ? h + "h " : "") + (m ? m + "m" : "")).trim() || "under 1m";
+}
+
+// Time to promote every row below the target tier, for one troop type.
+function promotion(i) {
+  const target = Number(state.maxTier[i]);
+  let count = 0, seconds = 0;
+  state.groups[i].forEach((g) => {
+    const tier = Number(g.tier);
+    if (tier && tier < target && g.count) {
+      count += g.count;
+      seconds += g.count * (SECONDS[target] - SECONDS[tier]);
+    }
+  });
+  return { count, seconds };
+}
+
+function renderPromotion() {
+  let totalDays = 0, total = 0, needSpeed = false, unknown = false;
+  NAMES.forEach((n, i) => {
+    const target = state.maxTier[i], known = SECONDS[target] > 0;
+    const { count, seconds } = promotion(i), pct = speedPct(state.camps[i]);
+    let text = "Nothing below T" + target;
+    if (count) {
+      total += count;
+      if (!known) { unknown = true; text = fmt(count) + " to T" + target; }
+      else if (pct === null) { needSpeed = true; text = fmt(count) + " to T" + target; }
+      else {
+        const minutes = seconds / 60 / (1 + pct / 100);
+        totalDays += minutes / 1440;
+        text = fmt(count) + " to T" + target + ", " + span(minutes);
+        if (buffPct()) text += " (with buffs " + span(seconds / 60 / (1 + (pct + buffPct()) / 100)) + ")";
+      }
+    }
+    $("promo" + i).textContent = text;
+  });
+  $("sub3").textContent = total ? fmt(total) : "none";
+  $("promoNote").textContent = !total ? "Give your troop rows a tier on the Troops tab to see promotion times."
+    : unknown ? "The T11 training time is not confirmed yet, so T11 promotion cannot be worked out."
+    : needSpeed ? "Enter your training speed % for each troop type you are promoting."
+    : "Speedups to promote them all: " + (Math.ceil(totalDays * 10) / 10) + " days. Not taken out of your rebuild speedups.";
+}
+
+// Training and promotion never go above the highest tier picked on Setup.
+function tierOptions(select, top, value) {
+  select.innerHTML = Array.from({ length: top }, (_, k) => `<option value="${k + 1}">T${k + 1}</option>`).join("");
+  select.value = value;
+}
+function drawTiers() {
+  [0,1,2].forEach((i) => {
+    const top = Number(state.maxTier[i]);
+    if (Number(state.camps[i].tier) > top) state.camps[i].tier = String(top);
+    tierOptions($("max" + i), 11, state.maxTier[i]);
+    tierOptions($("train" + i), top, state.camps[i].tier);
+  });
+}
+
+let sub = 0;                    // which Rebuild tab is open (3 = Promote)
+function openSub(n) {
+  sub = n;
+  document.querySelectorAll("[data-sub]").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.sub) === n));
+  [...$("camps").children].forEach((el, i) => { el.hidden = i !== n; });
+  $("trainView").hidden = n === 3;
+  $("promoView").hidden = n !== 3;
+  render();
+}
+
+// Days for all three camps. Speedups are ONE shared pool, split so the last camp
+// finishes as early as possible. A camp with empty boxes comes back as null.
+function rebuild(need) {
+  const camps = state.camps.map((camp, i) => {
+    const short = need[i] - have(i);
+    if (short <= 0) return { days: 0, speedDays: 0 };
+    const batch = batchOf(camp);
+    const minutes = batchMinutes(camp);
+    const perDay = minutes ? Math.min(whole(state.perDay), 1440 / minutes) : 0;
+    if (!batch || !perDay) return null;
+    return { batches: Math.ceil(short / batch), minutes, perDay };
+  });
+  // While a camp is still empty, show the others without speedups.
+  if (camps.includes(null)) return camps.map((c) => c && c.batches
+    ? { days: Math.ceil(c.batches / c.perDay - 1e-9), speedDays: 0 } : c);
+
+  const pool = Math.max(0, parseFloat(state.speed) || 0) * 1440;
+  const busy = camps.filter((c) => c.batches);
+  // Batches that must be sped up if everything has to finish within `days`.
+  const rushed = (c, days) => Math.max(0, c.batches - Math.floor(days * c.perDay + 1e-9));
+  const cost = (days) => busy.reduce((sum, c) => sum + rushed(c, days) * c.minutes, 0);
+
+  let low = 0, high = Math.max(0, ...busy.map((c) => Math.ceil(c.batches / c.perDay)));
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    if (cost(mid) <= pool) high = mid; else low = mid + 1;
+  }
+
+  return camps.map((c) => c.batches ? {
+    days: Math.ceil((c.batches - rushed(c, low)) / c.perDay - 1e-9),
+    speedDays: rushed(c, low) * c.minutes / 1440
+  } : c);
 }
 
 /* ===== Troop levels ===== */
@@ -307,12 +495,18 @@ NAMES.forEach((n, i) => {
 $("camps").innerHTML = NAMES.map((n, i) => `
   <div class="troop">
     <div class="row"><span>${n}</span><span id="camp${i}"></span></div>
-    <label>Batch size<input id="batch${i}" inputmode="numeric"></label>
-    <div class="g3">
+    <div class="g2" id="screenTime${i}">
       <label>Hours<input id="hours${i}" inputmode="numeric"></label>
       <label>Minutes<input id="mins${i}" inputmode="numeric"></label>
-      <label>Speedups (days)<input id="speed${i}" inputmode="decimal"></label>
     </div>
+    <label id="tierPick${i}">Tier you are training<select id="train${i}"></select></label>
+    <label id="pctPick${i}">Training speed % (from Bonus Overview)<input id="pct${i}" inputmode="decimal"></label>
+    <div class="small" id="batchTime${i}"></div>
+    <details id="own${i}">
+      <summary>This camp has a different batch size</summary>
+      <label>${n} batch size<input id="batch${i}" inputmode="numeric" placeholder="Same as above"></label>
+    </details>
+    <div class="small" id="used${i}"></div>
   </div>`).join("");
 
 [3,4,5,6].forEach((c) => {
@@ -333,6 +527,7 @@ function render() {
   $("total").textContent = fmt(need[0] + need[1] + need[2]);
 
   let worst = 0, worstName = "", missing = false;
+  const plan = rebuild(need);
   NAMES.forEach((n, i) => {
     const got = have(i), diff = got - need[i];
     $("sum" + i).textContent = fmt(got);
@@ -342,8 +537,10 @@ function render() {
     st.classList.toggle("short", diff < 0);
     st.textContent = !state.size ? "" : diff < 0 ? "Train " + fmt(-diff) : "Covered, " + fmt(diff) + " spare";
 
-    const d = campDays(-diff, state.camps[i]);
+    const camp = plan[i], d = camp ? camp.days : null;
     $("camp" + i).textContent = !state.size ? "" : d === null ? "Fill in boxes" : diff >= 0 ? "Covered" : d + " days";
+    const used = camp && state.size && !plan.includes(null) ? camp.speedDays : 0;
+    $("used" + i).textContent = used ? "Gets " + (Math.round(used * 10) / 10 || "under 0.1") + " days of your speedups" : "";
     if (d === null) missing = true;
     else if (d > worst) { worst = d; worstName = n; }
   });
@@ -357,8 +554,34 @@ function render() {
 
   renderRatios();
 
+  $("leadNo").setAttribute("aria-pressed", !state.lead);
+  $("leadYes").setAttribute("aria-pressed", state.lead);
+  $("leadBox").hidden = !state.lead;
+
+  const calc = state.timing === "calc";
+  $("fromScreen").setAttribute("aria-pressed", !calc);
+  $("calculate").setAttribute("aria-pressed", calc);
+  $("buffs").hidden = !calc && sub !== 3;
+  $("buffSum").textContent = buffPct() ? " (+" + buffPct() + "%)" : "";
+  state.camps.forEach((camp, i) => {
+    $("screenTime" + i).hidden = calc;
+    $("tierPick" + i).hidden = !calc;
+    $("pctPick" + i).hidden = !calc;
+    let text = "";
+    if (calc) {
+      const normal = batchMinutes(camp), boosted = batchMinutes(camp, buffPct());
+      if (!SECONDS[camp.tier]) text = "The T" + camp.tier + " time is not confirmed yet. Use From my screen.";
+      else if (normal) text = "One batch takes " + span(normal) + (buffPct() ? ". With buffs: " + span(boosted) : "");
+    }
+    $("batchTime" + i).textContent = text;
+  });
+  renderPromotion();
+  plan.forEach((c, i) => {
+    $("sub" + i).textContent = !state.size || !c ? "—" : need[i] <= have(i) ? "covered" : fmt(c.days) + " days";
+  });
+
   const total = need[0] + need[1] + need[2];
-  $("tabSetup").textContent = state.size ? state.marches + " marches" : "ID & marches";
+  $("tabSetup").textContent = state.size ? state.marches + (state.lead ? " + lead" : " marches") : "ID & marches";
   $("tabTroops").textContent = total >= 1e6 ? (total / 1e6).toFixed(2) + "M" : fmt(total);
   $("tabDays").textContent = unknown ? "—" : fmt(worst) + " days";
   $("tabRatios").textContent = state.active.join(":");
@@ -397,10 +620,17 @@ function renderRatios() {
   }));
 
   const r = state.active;
-  const inf = Math.round(state.size * r[0] / 100), cav = Math.round(state.size * r[1] / 100);
-  const parts = [inf, cav, Math.max(0, state.size - inf - cav)];
+  const split = (size) => {
+    const inf = Math.round(size * r[0] / 100), cav = Math.round(size * r[1] / 100);
+    return [inf, cav, Math.max(0, size - inf - cav)]
+      .map((v, i) => `<div><b>${fmt(v)}</b><span>${NAMES[i]}</span></div>`).join("");
+  };
   $("active").textContent = r.join(":");
-  $("split").innerHTML = parts.map((v, i) => `<div><b>${fmt(v)}</b><span>${NAMES[i]}</span></div>`).join("");
+  $("split").innerHTML = split(state.size);
+  const showLead = bear && state.lead;
+  $("marchName").textContent = showLead ? "Each joiner march" : "One march";
+  $("leadTitle").hidden = $("leadSplit").hidden = !showLead;
+  $("leadSplit").innerHTML = split(leadMarch());
 }
 
 /* ===== Typing ===== */
@@ -409,19 +639,58 @@ function commas(el, n) { el.value = n ? fmt(n) : ""; }
 // Put everything in `state` back into the boxes (used after Load).
 function fillBoxes() {
   commas($("size"), state.size);
+  commas($("leadSize"), state.leadSize);
   NAMES.forEach((n, i) => drawRows(i));
-  state.camps.forEach((c, i) => ["batch","hours","mins","speed"].forEach((k) => { $(k + i).value = c[k]; }));
+  state.camps.forEach((c, i) => ["batch","hours","mins","pct"].forEach((k) => { $(k + i).value = c[k]; }));
+  state.camps.forEach((c, i) => { $("pspd" + i).value = c.pct; });
+  drawTiers();
+  $("minister").value = state.buffs.minister;
+  $("buffMobilize").setAttribute("aria-pressed", state.buffs.mobilize);
+  $("buffKvk").setAttribute("aria-pressed", state.buffs.kvk);
+  $("speed").value = state.speed;
+  $("batch").value = state.batch;
+  state.camps.forEach((c, i) => { $("own" + i).open = !!c.batch; });
   $("perDay").value = state.perDay;
 }
 
 $("size").oninput = (e) => { state.size = whole(e.target.value); render(); };
 $("size").onchange = (e) => commas(e.target, state.size);
+$("leadSize").oninput = (e) => { state.leadSize = whole(e.target.value); render(); };
+$("leadSize").onchange = (e) => commas(e.target, state.leadSize);
+$("leadNo").onclick = () => { state.lead = false; render(); };
+$("leadYes").onclick = () => { state.lead = true; render(); };
 $("perDay").oninput = (e) => { state.perDay = e.target.value; render(); };
+$("speed").oninput = (e) => { state.speed = e.target.value; render(); };
+$("batch").oninput = (e) => { state.batch = e.target.value; render(); };
 NAMES.forEach((n, i) => {
-  ["batch","hours","mins","speed"].forEach((k) => {
-    $(k + i).oninput = (e) => { state.camps[i][k] = e.target.value; render(); };
+  $("train" + i).onchange = (e) => { state.camps[i].tier = e.target.value; render(); };
+  ["batch","hours","mins","pct"].forEach((k) => {
+    $(k + i).oninput = (e) => {
+      state.camps[i][k] = e.target.value;
+      if (k === "pct") $("pspd" + i).value = e.target.value;
+      render();
+    };
   });
 });
+$("fromScreen").onclick = () => { state.timing = "screen"; render(); };
+$("calculate").onclick = () => { state.timing = "calc"; render(); };
+["Mobilize","Kvk"].forEach((name) => {
+  const key = name.toLowerCase(), button = $("buff" + name);
+  button.onclick = () => { state.buffs[key] = !state.buffs[key]; button.setAttribute("aria-pressed", state.buffs[key]); render(); };
+});
+$("minister").onchange = (e) => { state.buffs.minister = e.target.value; render(); };
+[0,1,2].forEach((i) => {
+  $("max" + i).onchange = (e) => {
+    const old = state.maxTier[i];
+    state.maxTier[i] = e.target.value;
+    // Keep training the top tier if that is what was picked before.
+    if (state.camps[i].tier === old) state.camps[i].tier = e.target.value;
+    drawTiers(); render();
+  };
+  // The speed box on the Promote tab and the one on the camp tab are the same number.
+  $("pspd" + i).oninput = (e) => { state.camps[i].pct = e.target.value; $("pct" + i).value = e.target.value; render(); };
+});
+document.querySelectorAll("[data-sub]").forEach((b) => { b.onclick = () => openSub(Number(b.dataset.sub)); });
 $("lean").onclick = () => { state.mode = "lean"; render(); };
 $("even").onclick = () => { state.mode = "even"; render(); };
 
@@ -492,7 +761,19 @@ $("load").onclick = () => {
     // Saves made before troop levels only had one number per troop type.
     if (!data.profile.groups) state.groups = [0,1,2].map((i) => [{ tier: "", tg: "", count: data.profile.have?.[i] || 0 }]);
     state.groups = state.groups.map((list) => (list.length ? list : [newGroup()]));
+    // Older saves had a speedup box per camp. Add them into the one pool.
+    if (data.profile.speed === undefined) {
+      const sum = (data.profile.camps || []).reduce((t, c) => t + (parseFloat(c.speed) || 0), 0);
+      state.speed = sum ? String(sum) : "";
+    }
+    // Older saves had a batch size per camp. Make the first one the shared size.
+    if (data.profile.batch === undefined) {
+      state.batch = state.camps.map((c) => c.batch).find(Boolean) || "";
+      state.camps.forEach((c) => { if (c.batch === state.batch) c.batch = ""; });
+    }
     delete state.have; delete state.levels;
+    state.camps = state.camps.map((c) => ({ ...freshState().camps[0], ...c }));
+    if (!data.profile.maxTier) state.maxTier = ["10","10","10"];
     loadedId = id;
     fillBoxes();
     render();
@@ -530,7 +811,7 @@ $("save2").onclick = () => $("save").onclick();
 
 openView("setup");
 fillBoxes();
-render();
+openSub(0);
 </script>
 </body>
 </html>

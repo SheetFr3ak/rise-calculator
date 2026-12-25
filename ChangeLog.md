@@ -8,11 +8,43 @@
     third digit  = tiny change (wording, colour, one line)
 
   Build names: every new version gets its own name, fire and flight themed.
-    Used: Phoenix (v.1.0.0), Ember (v.2.0.0)
-    Next in line: Kindle, Blaze, Wildfire, Firebird, Soar
+    Used: Phoenix (v.1.0.0), Ember (v.2.0.0), Kindle (v.2.1.0), Blaze (v.3.0.0), Wildfire (v.3.1.0), Firebird (v.3.2.0), Soar (v.3.3.0), Flare (v.3.4.0), Talon (v.3.5.0)
+    Next in line: Inferno
 -->
 
 # Change Log
+
+## v.3.5.0 "Talon" — T11 confirmed (2026-12-24)
+- T11 speed checked in game: it matches the other tiers, so the "check T11" warning is removed
+
+## v.3.4.0 "Flare" — T11 times (2026-12-24)
+- T11 base training time added (180 seconds), so T11 can be calculated and promoted to
+- T5 to T11 base times checked against in-game training screens
+
+## v.3.3.0 "Soar" — Bear Hunt lead march (2026-12-24)
+- Optional lead march on top of the 3 to 6 joiner marches, with its own size
+- 60:40:0 is labelled Garrison
+
+## v.3.2.0 "Firebird" — One batch size (2026-12-24)
+- One batch size for all three camps, with an optional override per camp
+
+## v.3.1.0 "Wildfire" — Tier cap and shorter Rebuild screen (2026-12-24)
+- Highest unlocked tier per troop type on Setup; training and promotion stop there
+- Rebuild card split into Infantry, Cavalry, Archers and Promote tabs
+- Buffs tucked under Preview buffs
+- Card title is now "Days Until Rebuilt"
+- Fixed: wrong days shown while only some camps were filled in
+
+## v.3.0.0 "Blaze" — Training times, buffs and promotion (2026-12-24)
+- Batch time can be calculated from tier and training speed %, or typed from the screen
+- Buff preview: Mobilize, KvK prep, Chief Minister or Noble Advisor
+- Promotion time and speedups for troops below T10
+- T11 time not yet confirmed
+- Includes v.2.1.0, released together
+
+## v.2.1.0 "Kindle" — Shared speedups (2026-12-24)
+- One training speedup box for all three camps, split to finish soonest
+- Speedups from older saves are added together
 
 ## v.2.0.0 "Ember" — Troop levels and save limit (2026-12-24)
 - Mixed troop levels: one row per tier and TG for each troop type (T1 to T11)
