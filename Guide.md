@@ -18,7 +18,7 @@ On a phone, use the tabs: **Setup**, **Troops**, **Rebuild** and **Ratios**.
 All levels count toward your totals, including lower tier troops you are holding to promote on a KvK troop day. Locked levels (TG9, TG10, T12) open later.
 
 ### ⏳ Days Until Rebuilt
-Enter your **Batch size** (how many you can train at once). It is used for all three camps. If one camp is different, open **This camp has a different batch size** on its tab. Then pick how to get the time:
+Enter your **Batch size** (how many you can train at once). It is used for all three camps. Then pick how to get the time:
 * **From my screen:** copy the **Hours and Minutes** for that batch. If it shows days, turn them into hours (1 day = 24 hours).
 * **Calculate it:** pick the tier you are training and enter your **Training speed %** from Bonus Overview, without temporary buffs.
 

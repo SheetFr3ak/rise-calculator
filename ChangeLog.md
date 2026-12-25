@@ -8,11 +8,17 @@
     third digit  = tiny change (wording, colour, one line)
 
   Build names: every new version gets its own name, fire and flight themed.
-    Used: Phoenix (v.1.0.0), Ember (v.2.0.0), Kindle (v.2.1.0), Blaze (v.3.0.0), Wildfire (v.3.1.0), Firebird (v.3.2.0), Soar (v.3.3.0), Flare (v.3.4.0), Talon (v.3.5.0)
-    Next in line: Inferno
+    Used: Phoenix (v.1.0.0), Ember (v.2.0.0), Kindle (v.2.1.0), Blaze (v.3.0.0), Wildfire (v.3.1.0), Firebird (v.3.2.0), Soar (v.3.3.0), Flare (v.3.4.0), Talon (v.3.5.0), Inferno (v.3.5.1), Ignite (v.3.5.2)
+    Next in line: Glide
 -->
 
 # Change Log
+
+## v.3.5.2 "Ignite" — One batch size (2026-12-24)
+- One batch size for all three camps; the per-camp batch size option is removed
+
+## v.3.5.1 "Inferno" — Desktop layout (2026-12-24)
+- Desktop cards now sit in two columns with level bottoms; phone layout unchanged
 
 ## v.3.5.0 "Talon" — T11 confirmed (2026-12-24)
 - T11 speed checked in game: it matches the other tiers, so the "check T11" warning is removed

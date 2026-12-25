@@ -2,7 +2,7 @@
 <!--
   R.I.S.E. — Rebuild & Army Size Estimator
   Made By Project Sheet/Fr3aks, KS ID Number: 58403730
-  File: public/index.html   Version: v.3.5.0 "Talon"
+  File: public/index.html   Version: v.3.5.2 "Ignite"
   This is the page players see. All the math happens here.
 -->
 <html lang="en">
@@ -74,6 +74,14 @@
   .add { background: transparent; border-style: dashed; color: #bb86fc; }
   .tabs, .phoneSave { display: none; }
 
+  /* Desktop: two columns of stacked cards, with level bottoms */
+  @media (min-width: 760px) {
+    main { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; }
+    .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .col section { flex: none; }
+    .col section:last-child { flex: 1; }
+  }
+
   /* Phones: one section at a time, picked with the tabs */
   @media (max-width: 759px) {
     header { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 14px; padding: 10px 12px; }
@@ -86,6 +94,7 @@
     .tab span { font-size: 11px; font-weight: 600; color: #aaa; white-space: nowrap; }
     .tab[aria-pressed="true"] { background: rgba(187,134,252,.16); border-color: #bb86fc; color: #fff; }
     main { flex-direction: column; align-items: stretch; }
+    .col { display: contents; }
     section { flex: none; }
     body[data-view="setup"] section:not([data-panel="setup"]),
     body[data-view="troops"] section:not([data-panel="troops"]),
@@ -114,6 +123,7 @@
 
 <main>
 
+  <div class="col">
   <section data-panel="setup"><div class="body">
     <h2>Your profile</h2>
     <label>KS ID number<input id="ksid" inputmode="numeric" maxlength="20" placeholder="Your ID"></label>
@@ -143,6 +153,37 @@
     </div>
   </div></section>
 
+  <section data-panel="ratios"><div class="body">
+    <h2>One march by ratio</h2>
+    <div class="muted">Infantry : Cavalry : Archers</div>
+    <div class="g2">
+      <button id="tabBear">Bear Hunt</button>
+      <button id="tabOther">Other events</button>
+    </div>
+    <div id="presets" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div id="saved" style="display:flex;flex-direction:column;gap:8px"></div>
+    <b>Custom ratio</b>
+    <div class="g3">
+      <label>Infantry %<input id="cInf" inputmode="numeric"></label>
+      <label>Cavalry %<input id="cCav" inputmode="numeric"></label>
+      <label>Archers %<input id="cArc" inputmode="numeric"></label>
+    </div>
+    <div class="g2">
+      <button id="useCustom">Show march</button>
+      <button id="addCustom">Keep this ratio</button>
+    </div>
+    <div id="customMsg" class="small">The three numbers must add to 100. You can keep up to 5 ratios. Press Save to store them.</div>
+    <a class="frak" id="frak" href="https://frakinator.streamlit.app/" target="_blank" rel="noopener">
+      <b>🔬 Find your optimal ratio (Frakinator)</b><span>Made by [685] Frak</span>
+    </a>
+    <div class="muted"><span id="marchName">One march</span> with <b id="active"></b></div>
+    <div class="g3 split" id="split"></div>
+    <div class="muted" id="leadTitle">Your lead march</div>
+    <div class="g3 split" id="leadSplit"></div>
+  </div></section>
+  </div>
+
+  <div class="col">
   <section data-panel="troops">
     <div class="g2" style="padding:8px">
       <button id="lean">Lean army</button>
@@ -204,35 +245,7 @@
       </details>
     </div>
   </section>
-
-  <section data-panel="ratios"><div class="body">
-    <h2>One march by ratio</h2>
-    <div class="muted">Infantry : Cavalry : Archers</div>
-    <div class="g2">
-      <button id="tabBear">Bear Hunt</button>
-      <button id="tabOther">Other events</button>
-    </div>
-    <div id="presets" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div id="saved" style="display:flex;flex-direction:column;gap:8px"></div>
-    <b>Custom ratio</b>
-    <div class="g3">
-      <label>Infantry %<input id="cInf" inputmode="numeric"></label>
-      <label>Cavalry %<input id="cCav" inputmode="numeric"></label>
-      <label>Archers %<input id="cArc" inputmode="numeric"></label>
-    </div>
-    <div class="g2">
-      <button id="useCustom">Show march</button>
-      <button id="addCustom">Keep this ratio</button>
-    </div>
-    <div id="customMsg" class="small">The three numbers must add to 100. You can keep up to 5 ratios. Press Save to store them.</div>
-    <a class="frak" id="frak" href="https://frakinator.streamlit.app/" target="_blank" rel="noopener">
-      <b>🔬 Find your optimal ratio (Frakinator)</b><span>Made by [685] Frak</span>
-    </a>
-    <div class="muted"><span id="marchName">One march</span> with <b id="active"></b></div>
-    <div class="g3 split" id="split"></div>
-    <div class="muted" id="leadTitle">Your lead march</div>
-    <div class="g3 split" id="leadSplit"></div>
-  </div></section>
+  </div>
 
   <div class="phoneSave">
     <button id="save2" class="primary">Save</button>
@@ -241,7 +254,7 @@
 
 </main>
 
-<footer>Made By <strong>Project Sheet/Fr3aks</strong>, KS ID Number: <strong>58403730</strong> | Cloudflare<br>v.3.5.0 "Talon"</footer>
+<footer>Made By <strong>Project Sheet/Fr3aks</strong>, KS ID Number: <strong>58403730</strong> | Cloudflare<br>v.3.5.2 "Ignite"</footer>
 
 <script>
 "use strict";
@@ -279,11 +292,11 @@ const freshState = () => ({
   size: 0, marches: 6, mode: "lean",
   lead: false, leadSize: 0,       // the extra Bear Hunt lead march
   groups: [0,1,2].map(() => [newGroup()]),   // one row per troop level
-  camps: [0,1,2].map(() => ({ batch: "", hours: "", mins: "", pct: "", tier: "10" })),
+  camps: [0,1,2].map(() => ({ hours: "", mins: "", pct: "", tier: "10" })),
   timing: "screen",             // "screen" = typed times, "calc" = worked out
   buffs: { mobilize: false, kvk: false, minister: "" },
   maxTier: ["10","10","10"],  // highest tier unlocked: the cap for training and promotion
-  batch: "",                    // batch size for all camps; a camp's own box overrides it
+  batch: "",                    // batch size, the same for all three camps
   speed: "",                    // training speedups in days, shared by all three camps
   perDay: "3",
   tab: "bear",
@@ -319,15 +332,14 @@ const buffPct = () => (state.buffs.mobilize ? BUFF_MOBILIZE : 0) + (state.buffs.
 // A camp's normal training speed %, or null when the box is empty.
 const speedPct = (camp) => { const v = parseFloat(camp.pct); return v >= 0 ? v : null; };
 
-// A camp's own batch size if it has one, otherwise the shared one.
-const batchOf = (camp) => whole(camp.batch) || whole(state.batch);
+const batchSize = () => whole(state.batch);
 
 // Minutes for one batch. 0 means there is not enough filled in.
 function batchMinutes(camp, extra) {
   if (state.timing === "screen") return whole(camp.hours) * 60 + whole(camp.mins);
   const base = SECONDS[camp.tier], pct = speedPct(camp);
   if (!base || pct === null) return 0;
-  return Math.floor(batchOf(camp) * base / (1 + (pct + (extra || 0)) / 100)) / 60;
+  return Math.floor(batchSize() * base / (1 + (pct + (extra || 0)) / 100)) / 60;
 }
 
 function span(minutes) {
@@ -405,7 +417,7 @@ function rebuild(need) {
   const camps = state.camps.map((camp, i) => {
     const short = need[i] - have(i);
     if (short <= 0) return { days: 0, speedDays: 0 };
-    const batch = batchOf(camp);
+    const batch = batchSize();
     const minutes = batchMinutes(camp);
     const perDay = minutes ? Math.min(whole(state.perDay), 1440 / minutes) : 0;
     if (!batch || !perDay) return null;
@@ -502,10 +514,6 @@ $("camps").innerHTML = NAMES.map((n, i) => `
     <label id="tierPick${i}">Tier you are training<select id="train${i}"></select></label>
     <label id="pctPick${i}">Training speed % (from Bonus Overview)<input id="pct${i}" inputmode="decimal"></label>
     <div class="small" id="batchTime${i}"></div>
-    <details id="own${i}">
-      <summary>This camp has a different batch size</summary>
-      <label>${n} batch size<input id="batch${i}" inputmode="numeric" placeholder="Same as above"></label>
-    </details>
     <div class="small" id="used${i}"></div>
   </div>`).join("");
 
@@ -641,7 +649,7 @@ function fillBoxes() {
   commas($("size"), state.size);
   commas($("leadSize"), state.leadSize);
   NAMES.forEach((n, i) => drawRows(i));
-  state.camps.forEach((c, i) => ["batch","hours","mins","pct"].forEach((k) => { $(k + i).value = c[k]; }));
+  state.camps.forEach((c, i) => ["hours","mins","pct"].forEach((k) => { $(k + i).value = c[k]; }));
   state.camps.forEach((c, i) => { $("pspd" + i).value = c.pct; });
   drawTiers();
   $("minister").value = state.buffs.minister;
@@ -649,7 +657,6 @@ function fillBoxes() {
   $("buffKvk").setAttribute("aria-pressed", state.buffs.kvk);
   $("speed").value = state.speed;
   $("batch").value = state.batch;
-  state.camps.forEach((c, i) => { $("own" + i).open = !!c.batch; });
   $("perDay").value = state.perDay;
 }
 
@@ -664,7 +671,7 @@ $("speed").oninput = (e) => { state.speed = e.target.value; render(); };
 $("batch").oninput = (e) => { state.batch = e.target.value; render(); };
 NAMES.forEach((n, i) => {
   $("train" + i).onchange = (e) => { state.camps[i].tier = e.target.value; render(); };
-  ["batch","hours","mins","pct"].forEach((k) => {
+  ["hours","mins","pct"].forEach((k) => {
     $(k + i).oninput = (e) => {
       state.camps[i][k] = e.target.value;
       if (k === "pct") $("pspd" + i).value = e.target.value;
@@ -769,7 +776,6 @@ $("load").onclick = () => {
     // Older saves had a batch size per camp. Make the first one the shared size.
     if (data.profile.batch === undefined) {
       state.batch = state.camps.map((c) => c.batch).find(Boolean) || "";
-      state.camps.forEach((c) => { if (c.batch === state.batch) c.batch = ""; });
     }
     delete state.have; delete state.levels;
     state.camps = state.camps.map((c) => ({ ...freshState().camps[0], ...c }));
